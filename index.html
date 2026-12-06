@@ -1160,6 +1160,32 @@
     @media(max-width:440px) { .sim-head h2{font-size:17px;} .sim-context .sim-balances{grid-template-columns:1fr;} .sim-footer button{flex:1;} .sim-alloc-grid{grid-template-columns:minmax(80px,1fr) minmax(65px,.7fr) minmax(75px,.9fr);} }
     @media(prefers-reduced-motion:reduce) { .sim-overlay * { scroll-behavior:auto!important; } }
 
+    .sim-scope-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.sim-scope-tabs button{flex:1 1 125px;font-size:12px;padding:8px 6px}.sim-scope-tabs button.active{background:#075842;color:white;border-color:#075842}.sim-scope-tabs button small{display:block;font-size:10px;color:inherit;opacity:.8}.sim-scope-tabs button:disabled{opacity:.4}.sim-scope-tabs button{display:block;text-align:left}.sim-scope-panel[hidden]{display:none!important}.sim-scope-panel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.sim-scope-header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}.sim-scope-header strong{font-size:15px}.sim-scope-header small{color:var(--mut)}.scenario-banner{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:5px 10px;background:#e6f1ff;border:1px solid #8eb7e8;border-radius:8px;color:#164f91;font-size:12px}.scenario-banner strong{font-weight:800}.scenario-banner span{flex:1}.scenario-banner button{font-size:11px;padding:4px 9px}.scenario-mode #app .kcard .mainnumber.green{color:#1769aa}.scenario-mode #app .track span{background:#2682c3}.scenario-mode #filterPanel{display:none!important}.scenario-mode #app .eyebrow{color:#1769aa}.scenario-mode #app .eyebrow::before{background:#2682c3}.scenario-mode #app .metricgrid .kcard{border-top-color:#2682c3}.sim-footer #simView{background:#145b99;color:#fff;border-color:#145b99}.sim-footer #simView:disabled{opacity:.45}.sim-scope-balance{color:var(--mut);font-size:11px;margin-bottom:6px}.sim-detail-table td:first-child{white-space:nowrap}.sim-scope-tabs .active small{color:#fff}@media(max-width:820px){.sim-scope-panel{grid-template-columns:1fr}.sim-scope-tabs button{flex:1 1 100px}.scenario-banner{font-size:11px}} 
+
+    /* Planos em destaque e indicadores por defeito na matriz inferior. */
+    .plan-overview-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px 5px}
+    .plan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    #app .plan-hero{border-top:4px solid var(--plan-color);padding:9px 11px;min-width:0}
+    .plan-0{--plan-color:#077457;--plan-bg:#e2f5ee}.plan-1{--plan-color:#0e7490;--plan-bg:#e3f4f8}.plan-2{--plan-color:#6c7486;--plan-bg:#eef1f6}
+    .plan-icon{display:grid;place-items:center;width:25px;height:25px;background:var(--plan-bg);color:var(--plan-color);border-radius:6px}
+    .plan-services{display:grid;grid-template-columns:repeat(var(--service-count,3),minmax(0,1fr));gap:6px}
+    .plan-service{min-width:0;background:var(--paper-subtle);border:1px solid #e6efec;border-radius:7px;padding:6px 8px}
+    .plan-type{display:flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;color:var(--ink-soft);line-height:1.2;min-height:14px}
+    .plan-type .icon{width:12px;height:12px;color:var(--plan-color)}
+    .plan-pct{font-size:25px;font-weight:800;letter-spacing:-.6px;line-height:1.15;margin:3px 0 2px}
+    .plan-qty{font-size:11px;font-weight:600;color:var(--mut);overflow-wrap:anywhere}
+    .plan-track{height:4px;background:#dce8e3;border-radius:8px;overflow:hidden;margin:5px 0}
+    .plan-track span{display:block;background:var(--plan-color);height:100%;border-radius:8px}
+    .plan-proj .pill{font-size:10px}.plan-service>small{display:block;font-size:10px;margin-top:3px}
+    .defect-summary .defect-table th:first-child{width:21%}.defect-summary .defect-table th:last-child{width:20%;text-align:left}.defect-summary .defect-table td:last-child{text-align:left}
+    #app .defect-table th,#app .defect-table td{padding:5px 3px;overflow-wrap:anywhere}
+    #app .defect-table th{font-size:9.5px} #app .defect-table td b{font-size:12px} #app .defect-table td small{font-size:10px}
+    #app .defect-table .defect-name{font-size:11px;line-height:1.2}.defect-name .icon{width:11px;height:11px;margin-right:3px;vertical-align:middle;color:var(--green)}
+    #app .defect-table .defect-exec{color:var(--green)} #app .defect-table .defect-eta{font-size:10.5px;line-height:1.2}.defect-table .pill{padding:2px 4px;font-size:10px;white-space:nowrap}
+    .scenario-mode .plan-track span{background:#2682c3}.scenario-mode #app .plan-pct,.scenario-mode #app .defect-table .defect-exec{color:#1769aa}
+    @media(max-width:999px),(orientation:portrait){.plan-grid{grid-template-columns:1fr}.plan-overview-head{flex-wrap:wrap}.plan-pct{font-size:26px}}
+    @media(max-width:650px){#app .defect-table{min-width:500px}.plan-service{padding:6px}.plan-type{font-size:10px}.plan-qty{font-size:10px}}
+
   </style>
 </head>
 <body>
@@ -1238,8 +1264,10 @@
       </details>
     </div>
 
+    <div class="scenario-banner" id="scenarioBanner" hidden><strong>SIMULAÇÃO · FECHAMENTO DO MÊS</strong><span id="scenarioDescription"></span><button type="button" id="scenarioEdit">Editar cenário</button><button type="button" id="scenarioExit">Voltar aos dados reais</button></div>
     <section id="overview" class="view">
-      <div id="kpis" class="metricgrid"></div>
+      <div class="plan-overview-head"><h2>Desempenho por plano</h2><small>OS podem integrar dois planos · não somar os cartões</small></div>
+      <div id="planTable" class="plan-grid"></div>
       <div class="backstrip">
         <div class="backtitle">
           <h2>Backlog Verão 1</h2>
@@ -1251,12 +1279,12 @@
 
     <div class="dashboard-grid">
       <section class="analysis-grid">
-        <article class="card matrix">
+        <article class="card matrix defect-summary">
           <div class="section">
-            <h2>Desempenho por plano</h2>
-            <small>OS podem integrar dois planos</small>
+            <h2>Desempenho por defeito</h2>
+            <small>Consolidado do escopo</small>
           </div>
-          <div id="planTable"></div>
+          <div id="kpis"></div>
         </article>
 
         <article class="card matrix">
@@ -1329,7 +1357,7 @@
         <span id="source"></span>
         <button type="button" id="demoBtn" style="padding: 3px 8px; font-size: 10.5px;"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 4 2 5-6"/></svg><span>Simular dados</span></button>
       </div>
-      <span>% período = executado no intervalo / escopo · projeção linear em dias corridos.</span>
+      <span id="methodNote">% período = executado no intervalo / escopo · projeção linear em dias corridos.</span>
     </footer>
   </main>
 
@@ -1342,13 +1370,13 @@
       </div>
       <div class="sim-body" id="simBody">
         <div class="sim-context" id="simContext"></div>
-        <form id="simForm">
+        <form id="simForm" novalidate>
           <div class="sim-settings">
             <label class="sim-label">Início da simulação<input type="date" id="simStart" required></label>
             <label class="sim-label">Calendário de trabalho<select id="simCalendar"><option value="all">Todos os dias</option><option value="week">Segunda a sexta</option><option value="sat">Segunda a sábado</option></select></label>
             <button type="button" id="simReset">Restaurar parâmetros</button>
           </div>
-          <div id="simGroups" class="sim-group-grid"></div>
+          <div class="sim-scope-header"><strong>Capacidade por UTD e responsabilidade</strong><small>Configure cada combinação separadamente · valores iniciais: zero turmas</small></div><div id="simTabs" class="sim-scope-tabs" role="group" aria-label="Selecionar UTD e responsabilidade"></div><div id="simScopeBalance" class="sim-scope-balance"></div><div id="simGroups"></div>
           <p class="sim-help">Preencha as horas de turno por turma e os dias disponíveis. Informe o percentual do turno em execução e deslocamento (a diferença fica para outras atividades). Distribua a <b>parcela de execução</b> entre os serviços, até 100%. Tempos médios em minutos por unidade de estrutural/poda ou por 100 m² de faixa. Os valores iniciais são apenas exemplos editáveis.</p>
           <div id="simError" class="notice" role="alert" hidden></div>
         </form>
@@ -1357,7 +1385,7 @@
       <div class="sim-footer">
         <small>Os indicadores reais e mapas do painel continuam sincronizados normalmente.</small>
         <button type="button" id="simBack">Voltar ao painel</button>
-        <button class="primary" type="submit" form="simForm" id="simRun">Calcular simulação</button>
+        <button class="primary" type="submit" form="simForm" id="simRun">Calcular simulação</button><button type="button" id="simView" disabled>Visualizar simulação no painel</button>
       </div>
     </section>
   </div>
@@ -1474,7 +1502,7 @@
       return !!r.executed && r.executed <= f.end;
     }
 
-    function metrics(rs, f) {
+    function realMetrics(rs, f) {
       let p = 0, a = 0, e = 0, pp = 0;
       for (const r of rs) {
         p += r.qty;
@@ -1497,6 +1525,20 @@
       };
     }
 
+    let scenario = null, simDraft = null;
+    function metrics(rs,f) {
+      const m=realMetrics(rs,f);
+      if(!scenario)return m;
+      const extra=rs.reduce((v,r)=>v+(scenario.monthMap.get(r)||0),0), at30=rs.reduce((v,r)=>v+(scenario.thirtyMap.get(r)||0),0);
+      const a=Math.min(m.p,m.a+extra), e=m.e+extra,left=Math.max(0,m.p-a);
+      const projection=m.p?Math.min(100,(m.a+at30)/m.p*100):null;
+      let eta='—';
+      if(m.p){
+        if(!m.left)eta='Concluído (real)';
+        else {const pending=rs.filter(r=>!done(r,f));const finished=pending.map(r=>scenario.finishMap.get(r));eta=finished.every(Boolean)?fmt(finished.sort().pop()):'Não conclui no horizonte';}
+      }
+      return {...m,a,e,left,acc:m.p?a/m.p*100:null,period:m.p?e/m.p*100:null,projection,eta,rate:e/nDays(f.start,scenario.monthEnd),risk:!m.p?'none':projection>=99.999999?'green':projection>=80?'yellow':'red',real:m.a,extra};
+    }
     function worst(rs, f) {
       let ms = TYPES.map(t => metrics(rs.filter(r => r.type === t), f)).filter(m => m.p);
       return ms.length ? ms.reduce((a, b) => a.projection <= b.projection ? a : b) : { risk: 'none', projection: null };
@@ -1590,17 +1632,36 @@
           '<div class="section"><h2>' + iconHtml + '<span>' + esc(t) + '</span></h2><span class="unit-tag">' + unit(t) + '</span></div>' +
           '<div class="pair">' +
             '<div><div class="klabel">Planejado / escopo</div><div class="mainnumber">' + num(m.p) + '</div></div>' +
-            '<div><div class="klabel">Executado acumulado</div><div class="mainnumber green">' + num(m.a) + '</div></div>' +
+            '<div><div class="klabel">'+(scenario?'Executado projetado no mês':'Executado acumulado')+'</div><div class="mainnumber green">' + num(m.a) + '</div>'+(scenario?'<small>Real: '+num(m.real)+' · +'+num(m.extra)+' sim.</small>':'')+'</div>' +
           '</div>' +
           bar(m) +
           '<div class="numbers">' +
-            mini('Execução no período', qty(m.e, t), perc(m.period) + ' do escopo') +
+            mini(scenario?'Execução projetada no período':'Execução no período', qty(m.e, t), perc(m.period) + ' do escopo') +
             mini('Acumulado', perc(m.acc), qty(m.left, t) + ' pendentes') +
             mini('Projeção +30 dias', perc(m.projection), num(m.rate) + ' ' + unit(t) + '/dia', m.risk) +
-            mini('Conclusão estimada', m.eta, 'Ritmo linear / dias corridos') +
+            mini('Conclusão estimada', m.eta, scenario?'Capacidade configurada':'Ritmo linear / dias corridos') +
           '</div>' +
         '</article>';
       }).join('');
+    }
+
+    function planCards(rs, f) {
+      const ts = f.type === 'Todos' ? TYPES : [f.type];
+      return PLANS.map((p,i) => {
+        const group = rs.filter(r => r.plans.includes(p)), w = worst(group,f);
+        const icons = ['<path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/><circle cx="12" cy="12" r="4"/>','<path d="M13 2L3 14h9l-1 8 10-12h-9z"/>','<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 14h10"/>'];
+        return '<article class="card plan-hero plan-'+i+'"><div class="section"><h2><span class="plan-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+icons[i]+'</svg></span>'+esc(p)+'</h2><span class="pill '+w.risk+'" title="Menor projeção entre os defeitos">+30d mín. '+perc(w.projection)+'</span></div><div class="plan-services" style="--service-count:'+ts.length+'">'+ts.map(t=>{
+          const m=metrics(group.filter(r=>r.type===t),f);
+          return '<div class="plan-service"><div class="plan-type">'+(TYPE_ICONS[t]||'')+esc(t)+'</div><div class="plan-pct">'+perc(m.acc)+'</div><div class="plan-qty">'+num(m.a)+' / '+qty(m.p,t)+'</div><div class="plan-track"><span style="width:'+Math.max(0,Math.min(100,m.acc||0))+'%"></span></div><div class="plan-proj"><span class="pill '+m.risk+'">+30d '+perc(m.projection)+'</span></div>'+(scenario?'<small>Real '+num(m.real)+' · +'+num(m.extra)+' sim.</small>':'')+'</div>';
+        }).join('')+'</div></article>';
+      }).join('');
+    }
+    function defectSummary(rs,f) {
+      const ts=f.type==='Todos'?TYPES:[f.type];
+      return '<div class="tablewrap"><table class="defect-table"><thead><tr><th>Defeito</th><th>Exec. / planej.</th><th>Período</th><th>Acum. / saldo</th><th>+30d / ritmo</th><th>Conclusão</th></tr></thead><tbody>'+ts.map(t=>{
+        const m=metrics(rs.filter(r=>r.type===t),f), tip='Planejado: '+qty(m.p,t)+' · '+(scenario?'Projetado: ':'Executado: ')+qty(m.a,t)+' · Saldo: '+qty(m.left,t)+' · Conclusão: '+m.eta;
+        return '<tr><td><b class="defect-name">'+(TYPE_ICONS[t]||'')+esc(t)+'</b><small>'+unit(t)+'</small></td><td tabindex="0" data-tip="'+esc(tip)+'" title="'+esc(tip)+'"><b class="defect-exec">'+num(m.a)+'</b><small>/ '+num(m.p)+'</small>'+(scenario?'<small>Real '+num(m.real)+' · +'+num(m.extra)+'</small>':'')+'</td><td><b>'+perc(m.period)+'</b><small>'+num(m.e)+'</small></td><td><b>'+perc(m.acc)+'</b><small>'+num(m.left)+' pend.</small></td><td><span class="pill '+m.risk+'">'+perc(m.projection)+'</span><small>'+num(m.rate)+'/dia</small></td><td><b class="defect-eta">'+esc(m.eta)+'</b></td></tr>';
+      }).join('')+'</tbody></table></div>';
     }
 
     function compactGroups(groups, rs, f) {
@@ -1631,7 +1692,7 @@
         return '<div class="card">' +
           '<div class="klabel">Backlog · ' + esc(t) + '</div>' +
           '<div class="mainnumber">' + qty(m.left, t) + '</div>' +
-          '<small>' + qty(m.a, t) + ' executados / ' + num(m.p) + ' no escopo</small>' +
+          '<small>' + qty(m.a, t) + (scenario?' projetados / ':' executados / ') + num(m.p) + ' no escopo</small>' +
         '</div>';
       }).join('');
     }
@@ -1684,6 +1745,8 @@
     }
 
     function apply(s) {
+      if(scenario){scenario=null;document.body.classList.remove('scenario-mode');$('scenarioBanner').hidden=true;}
+      simDraft=null; $('simView').disabled=true; $('simResults').hidden=true;
       snapshot = s;
       rows = s.rows;
       setFilters(s.filters || defaultFilters());
@@ -1708,8 +1771,8 @@
       let br = selectRows(rows, f, 'Backlog');
       let cr = selectRows(rows, f, 'Carteira');
 
-      $('period').textContent = fmt(f.start) + ' a ' + fmt(f.end) + ' · ' + f.origin;
-      $('kpis').innerHTML = metricCards(rs, f);
+      $('period').textContent = fmt(f.start) + ' a ' + fmt(scenario?scenario.monthEnd:f.end) + ' · ' + f.origin;
+      $('kpis').innerHTML = defectSummary(rs, f);
 
       let ug = UTDS.map(u => ({ name: u, test: r => r.utd === u }));
       let tg = ['Próprio', 'EPS'].map(t => ({ name: t, test: r => r.team === t }));
@@ -1717,7 +1780,7 @@
       $('utdCompact').innerHTML = compactGroups(ug, rs, f);
       $('teamCompact').innerHTML = compactGroups(tg, cr, f);
       $('backlog').innerHTML = backlogCards(br, f);
-      $('planTable').innerHTML = compactGroups(PLANS.map(p => ({ name: p, test: r => r.plans.includes(p) })), rs, f);
+      $('planTable').innerHTML = planCards(rs, f);
       $('backlogTable').innerHTML = compactGroups(ug, br, f);
       $('teamTable').innerHTML = compactGroups([
         ...['Próprio', 'EPS'].map(t => ({ name: 'TOTAL ' + t, test: r => r.team === t })),
@@ -1730,6 +1793,9 @@
 
       let m = snapshot?.meta || {};
       $('source').textContent = (m.demo ? 'DEMONSTRAÇÃO · ' : '') + (m.source || 'Publicação pública') + ' · ' + (m.at ? new Date(m.at).toLocaleString('pt-BR') : 'Ainda não disponível');
+      $('methodNote').textContent=scenario?'Cenário local · realizado até a posição da base + capacidade simulada · sem publicação.':'% período = executado no intervalo / escopo · projeção linear em dias corridos.';
+      $('scenarioBanner').hidden=!scenario; document.body.classList.toggle('scenario-mode',!!scenario);
+      $('scenarioDescription').textContent=scenario?'Base real em '+fmt(f.end)+' · fechamento '+fmt(scenario.monthEnd)+' · pontos de intervenção reais; zonas por projeção +30d.':'';
       if (!$('simOverlay').hidden) refreshSimScope(true);
       requestFit(true);
     }
@@ -1893,29 +1959,38 @@
       {name:'Turma leve', icon:'Estrutural', defaults:[100,0,0], times:[45,20,30]}
     ];
     const SIM_UNITS = [1,1,100];
+    const SIM_SCOPES=UTDS.flatMap(utd=>['Próprio','EPS'].map(team=>({utd,team,label:utd+' · '+team})));
+    const SIM_CONFIGS=SIM_SCOPES.flatMap((scope,si)=>SIM_GROUPS.map(g=>({...g,...scope,si,kind:g.name,name:scope.label+' · '+g.name})));
+    let selectedSimScope=0;
+    const matchesScope=(r,g)=>r.utd===g.utd&&r.team===g.team;
+    function invalidateSim(){simDraft=null;$('simView').disabled=true;$('simResults').hidden=true;}
+    function chooseSimScope(i){selectedSimScope=i;document.querySelectorAll('.sim-scope-panel').forEach((el,j)=>el.hidden=j!==i);document.querySelectorAll('#simTabs button').forEach((el,j)=>{el.classList.toggle('active',i===j);el.setAttribute('aria-pressed',i===j?'true':'false');});const sc=getSimScope(),scope=SIM_SCOPES[i];$('simScopeBalance').textContent='Saldo '+scope.label+': '+TYPES.map(t=>qty(realMetrics(sc.rs.filter(r=>matchesScope(r,scope)&&r.type===t),sc.f).left,t)+' '+t).join(' · ');}
+
     const simId = (g,k) => 'sim-'+g+'-'+k;
     let simScopeKey = '', simReturnFocus = null;
     function simInput(g,k,value,min,max,step,desc) {
-      return '<input type="number" id="'+simId(g,k)+'" value="'+value+'" min="'+min+'" max="'+max+'" step="'+step+'" required aria-label="'+esc(SIM_GROUPS[g].name+' · '+desc)+'">';
+      return '<input type="number" id="'+simId(g,k)+'" value="'+value+'" min="'+min+'" max="'+max+'" step="'+step+'" required aria-label="'+esc(SIM_CONFIGS[g].name+' · '+desc)+'">';
     }
     function createSimGroups() {
-      $('simGroups').innerHTML = SIM_GROUPS.map((g,i)=>{
+      $('simGroups').innerHTML = SIM_SCOPES.map((scope,si)=>'<div class="sim-scope-panel" '+(si?'hidden':'')+'>'+SIM_CONFIGS.filter(g=>g.si===si).map((g,k)=>{const i=si*3+k;
         const label=(k,t,v,min,max,step)=>'<label class="sim-label">'+t+simInput(i,k,v,min,max,step,t)+'</label>';
-        return '<article class="sim-group"><div class="sim-group-head">'+TYPE_ICONS[g.icon]+esc(g.name)+'</div><div class="sim-group-inner">'+
-          '<div class="sim-params">'+label('count','Quantidade de turmas',1,0,10000,1)+label('hours','Horas de turno / dia',8,0,24,.25)+label('days','Dias disponíveis',20,0,366,1)+label('execution','Execução (% do turno)',65,0,100,.1)+label('travel','Deslocamento (% do turno)',25,0,100,.1)+'</div>'+
+        return '<article class="sim-group"><div class="sim-group-head">'+TYPE_ICONS[g.icon]+esc(g.kind)+'</div><div class="sim-group-inner">'+
+          '<div class="sim-params">'+label('count','Quantidade de turmas',0,0,10000,1)+label('hours','Horas de turno / dia',8,0,24,.25)+label('days','Dias disponíveis',20,0,366,1)+label('execution','Execução (% do turno)',65,0,100,.1)+label('travel','Deslocamento (% do turno)',25,0,100,.1)+'</div>'+
           '<div class="sim-allocation"><div class="sim-alloc-grid"><small><b>Serviço</b></small><small><b>% da execução</b></small><small><b>Tempo médio</b></small>'+TYPES.map((t,j)=>'<span class="sim-service-name">'+esc(t)+'<br><small>min/'+(j===2?'100 m²':'un.')+'</small></span>'+simInput(i,'share'+j,g.defaults[j],0,100,.1,'Percentual de execução · '+t)+simInput(i,'time'+j,g.times[j],.01,100000,.01,'Minutos por '+(j===2?'100 m²':'unidade')+' · '+t)).join('')+'</div></div><div class="sim-group-summary" id="'+simId(i,'summary')+'"></div></div></article>';
-      }).join('');
+      }).join('')+'</div>').join('');
+      $('simTabs').innerHTML=SIM_SCOPES.map((g,i)=>'<button type="button" data-scope="'+i+'">'+esc(g.label)+'<small id="sim-tab-'+i+'">0 turmas</small></button>').join('');
+      $('simTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>chooseSimScope(Number(b.dataset.scope)));
     }
     function readSimGroup(i) {
-      const v=k=>Number($(simId(i,k)).value);
-      return {name:SIM_GROUPS[i].name,count:v('count'),hours:v('hours'),days:v('days'),execution:v('execution'),travel:v('travel'),share:TYPES.map((_,j)=>v('share'+j)),times:TYPES.map((_,j)=>v('time'+j))};
+      const v=k=>{const x=$(simId(i,k)).value;return x.trim()===''?NaN:Number(x);};
+      return {...SIM_CONFIGS[i],count:v('count'),hours:v('hours'),days:v('days'),execution:v('execution'),travel:v('travel'),share:TYPES.map((_,j)=>v('share'+j)),times:TYPES.map((_,j)=>v('time'+j))};
     }
     function validateSimGroup(g) {
       if (![g.count,g.hours,g.days,g.execution,g.travel,...g.share,...g.times].every(Number.isFinite)) throw Error(g.name+': informe valores numéricos válidos.');
       if (!Number.isInteger(g.count)||g.count<0||g.count>10000||!Number.isInteger(g.days)||g.days<0||g.days>366||g.hours<0||g.hours>24) throw Error(g.name+': confira quantidade, turno e dias.');
       if (g.execution<0||g.travel<0||g.execution+g.travel>100+1e-8) throw Error(g.name+': execução + deslocamento não podem ultrapassar 100% do turno.');
       if (g.share.some(x=>x<0||x>100)||g.share.reduce((a,b)=>a+b,0)>100+1e-8) throw Error(g.name+': a soma das alocações não pode ultrapassar 100% da execução.');
-      if (g.times.some(x=>x<=0)) throw Error(g.name+': os tempos médios precisam ser positivos.');
+      if (g.times.some(x=>x<.01||x>100000)) throw Error(g.name+': os tempos médios precisam ser positivos.');
       if (g.count>0&&g.days>0&&g.hours<=0) throw Error(g.name+': informe horas de turno maiores que zero.');
     }
     function groupCapacity(g) {
@@ -1925,28 +2000,31 @@
       return {total,productive,travel,other:Math.max(0,total-productive-travel),assigned,unassigned:Math.max(0,productive-assigned),daily,capacity:daily.map(v=>v*g.days)};
     }
     function refreshSimGroupSummaries() {
-      SIM_GROUPS.forEach((_,i)=>{
+      SIM_CONFIGS.forEach((_,i)=>{
         const g=readSimGroup(i),el=$(simId(i,'summary'));
         try {validateSimGroup(g);const c=groupCapacity(g);el.innerHTML='<b>'+num(c.productive)+' h</b> de execução no horizonte · '+num(c.travel)+' h de deslocamento<br>'+num(Math.max(0,100-g.execution-g.travel))+'% outras atividades · '+num(c.unassigned)+' h produtivas sem alocação';}
         catch(e){el.textContent=e.message;}
       });
+      SIM_SCOPES.forEach((g,i)=>{$('sim-tab-'+i).textContent=num(SIM_CONFIGS.filter(x=>x.si===i).reduce((a,x,k)=>a+(readSimGroup(i*3+k).count||0),0))+' turma(s)';});
     }
     function getSimScope() {
       const f={...filters}, rs=selectRows(rows,f);
-      return {f,rs,stats:TYPES.map(t=>metrics(rs.filter(r=>r.type===t),f))};
+      return {f,rs,stats:TYPES.map(t=>realMetrics(rs.filter(r=>r.type===t),f))};
     }
     function refreshSimScope(invalidate=false) {
       if(!filters) return;
       const sc=getSimScope(), f=sc.f;
       const key=JSON.stringify([snapshot?.meta?.revision,snapshot?.meta?.at,f,sc.stats.map(m=>[m.p,m.a]),sc.rs.length]);
-      if(invalidate&&key!==simScopeKey) $('simResults').hidden=true;
+      if(invalidate&&key!==simScopeKey) invalidateSim();
       simScopeKey=key;
       const minDate=add(f.end,1);
-      $('simStart').min=minDate;
+      $('simStart').min=minDate;$('simStart').max=add(f.end,366);
       if(!$('simStart').value||$('simStart').value<minDate) $('simStart').value=iso()>minDate?iso():minDate;
       const desc=[f.origin, f.utd==='Todos'?'Setor Sul':f.utd, f.plan==='Todos'?'Todos os planos':f.plan, f.team==='Todos'?'Todas as equipes':f.team, f.type==='Todos'?'Todos os defeitos':f.type, f.feeder==='Todos'?'Todos os alimentadores':f.feeder].join(' · ');
       $('simContext').innerHTML='<strong>Saldo real do escopo selecionado · posição em '+esc(fmt(f.end))+'</strong><p>'+esc(desc)+'</p><div class="sim-balances">'+TYPES.map((t,j)=>'<div><small>'+esc(t)+'</small><b>'+qty(sc.stats[j].left,t)+'</b></div>').join('')+'</div>'+(!sc.rs.length?'<p>Sem registros no recorte. Aguarde uma publicação ou ajuste os filtros do painel.</p>':'');
       $('simRun').disabled=!sc.rs.length||!sc.stats.some(m=>m.p>0);
+      chooseSimScope(selectedSimScope);
+      $('simContext').innerHTML+='<p>Fechamento de '+fmt(endMonth(f.month))+' · serviços sem responsabilidade Próprio/EPS não recebem capacidade até que sejam classificados no Admin.</p>';
     }
     function openSim() {
       simReturnFocus=document.activeElement;
@@ -1970,54 +2048,59 @@
       return dates;
     }
     function roundOutput(q,j) {return j===2?Math.floor((q+1e-8)*100)/100:Math.floor(q+1e-8);}
-    function simulateCapacity(groups,stats,start,calendar,cutoff) {
+    function simulateCapacity(groups,sc,start,calendar) {
       groups.forEach(validateSimGroup);
-      const capacities=groups.map(groupCapacity), maxDays=Math.max(0,...groups.filter(g=>g.count>0).map(g=>g.days));
-      const dates=workDates(start,maxDays,calendar), limit30=add(cutoff,30);
-      const cumul=[0,0,0], eta=stats.map(m=>m.p&&!m.left?'Concluído':null), at30=[0,0,0];
-      for(let d=0;d<dates.length;d++){
-        for(let j=0;j<3;j++){
-          cumul[j]+=capacities.reduce((sum,c,i)=>sum+(d<groups[i].days?c.daily[j]:0),0);
-          if(dates[d]<=limit30) at30[j]=cumul[j];
-          if(!eta[j]&&stats[j].p>0&&roundOutput(cumul[j],j)+1e-8>=stats[j].left) eta[j]=fmt(dates[d]);
-        }
-      }
-      const services=stats.map((m,j)=>{
-        const theoretical=roundOutput(cumul[j],j), extra=Math.min(m.left,theoretical), remaining=Math.max(0,m.left-extra);
-        return {p:m.p,a:m.a,left:m.left,theoretical,extra,remaining,after:m.p?(m.a+extra)/m.p*100:null,plus30:m.p?(m.a+Math.min(m.left,roundOutput(at30[j],j)))/m.p*100:null,eta:eta[j]||(!m.p?'Sem escopo':'Não conclui no horizonte'),daily:capacities.reduce((sum,c,i)=>sum+(groups[i].days>0?c.daily[j]:0),0)};
+      const f=sc.f, monthEnd=endMonth(f.month), limit30=add(f.end,30);
+      const monthMap=new Map(),thirtyMap=new Map(),finishMap=new Map(), fullMap=new Map(), details=[];
+      const dates=workDates(start,Math.max(0,...groups.filter(g=>g.count>0).map(g=>g.days)),calendar);
+      const caps=groups.map(groupCapacity);
+      let monthHours=0,monthProductive=0,monthTravel=0,teams=0;
+      SIM_SCOPES.forEach((scope,si)=>{
+        const gs=groups.filter(g=>g.si===si), cs=gs.map(groupCapacity), scoped=sc.rs.filter(r=>matchesScope(r,scope));
+        gs.forEach(g=>{const n=Math.min(g.days,dates.filter(d=>d<=monthEnd).length);monthHours+=g.count*g.hours*n;monthProductive+=g.count*g.hours*n*g.execution/100;monthTravel+=g.count*g.hours*n*g.travel/100;if(n>0&&g.hours>0)teams+=g.count;});
+        TYPES.forEach((t,j)=>{
+          const eligible=scoped.filter(r=>r.type===t), pending=eligible.filter(r=>!done(r,f)).sort((a,b)=>(a.program||'9999').localeCompare(b.program||'9999')||String(a.feeder||'').localeCompare(String(b.feeder||'')));
+          const m=realMetrics(eligible,f), daily=[], prefix=[];let cumulative=0;
+          dates.forEach((d,k)=>{cumulative+=cs.reduce((sum,c,i)=>sum+(k<gs[i].days?c.daily[j]:0),0);daily.push(roundOutput(cumulative,j));});
+          const capacityUntil=limit=>{let i=dates.filter(d=>d<=limit).length-1;return i>=0?daily[i]:0;};
+          const cm=capacityUntil(monthEnd), c30=capacityUntil(limit30), cf=daily[daily.length-1]||0;
+          let offset=0;
+          for(const r of pending){const q=r.qty;monthMap.set(r,Math.max(0,Math.min(q,cm-offset)));thirtyMap.set(r,Math.max(0,Math.min(q,c30-offset)));fullMap.set(r,Math.max(0,Math.min(q,cf-offset)));offset+=q;const ix=daily.findIndex(v=>v+1e-8>=offset);if(ix>=0)finishMap.set(r,dates[ix]);}
+          details.push({...scope,type:t,p:m.p,a:m.a,extra:Math.min(m.left,cm),capacity:cm,after:m.p?100*(m.a+Math.min(m.left,cm))/m.p:null});
+        });
       });
-      const totals=capacities.reduce((a,c)=>{for(const k of ['total','productive','travel','other','assigned','unassigned'])a[k]+=c[k];return a;},{total:0,productive:0,travel:0,other:0,assigned:0,unassigned:0});
-      return {capacities,services,totals,dates,limit30,teams:groups.filter(g=>g.days>0&&g.hours>0).reduce((a,g)=>a+g.count,0)};
+      const services=TYPES.map((t,j)=>{const rs=sc.rs.filter(r=>r.type===t),m=realMetrics(rs,f),sum=map=>rs.reduce((a,r)=>a+(map.get(r)||0),0),extra=sum(monthMap),at30=sum(thirtyMap),full=sum(fullMap),fin=rs.filter(r=>!done(r,f)).map(r=>finishMap.get(r));return {...m,extra,remaining:Math.max(0,m.left-extra),after:m.p?(m.a+extra)/m.p*100:null,plus30:m.p?(m.a+at30)/m.p*100:null,eta:!m.p?'Sem escopo':!m.left?'Concluído (real)':fin.every(Boolean)?fmt(fin.sort().pop()):'Não conclui no horizonte',full};});
+      return {monthMap,thirtyMap,finishMap,details,services,monthEnd,limit30,dates,teams,monthHours,monthProductive,monthTravel,baseKey:simScopeKey,unassigned:sc.rs.filter(r=>!done(r,f)&&!SIM_SCOPES.some(g=>matchesScope(r,g))).length};
     }
     function renderSimResults(result,groups,sc) {
-      const {services,totals,capacities,dates,limit30,teams}=result;
+      const {services,details,monthEnd,limit30}=result;
       const risk=p=>p==null?'none':p>=99.999999?'green':p>=80?'yellow':'red';
       const metric=(name,val)=>'<div class="sim-total"><small>'+name+'</small><b>'+val+'</b></div>';
       const pair=(label,v)=>'<dt>'+label+'</dt><dd>'+v+'</dd>';
-      $('simResults').innerHTML='<h3>Resultado da simulação · '+(dates.length?fmt(dates[0])+' a '+fmt(dates[dates.length-1]):'Sem dias disponíveis')+'</h3><div class="sim-totals">'+metric('Turmas com dias disponíveis',num(teams))+metric('Horas de turno',num(totals.total)+' h')+metric('Horas produtivas',num(totals.productive)+' h')+metric('Horas de deslocamento',num(totals.travel)+' h')+'</div>'+
-        '<p class="sim-help">Outras atividades: <b>'+num(totals.other)+' h</b> · Horas de execução alocadas: <b>'+num(totals.assigned)+' h</b> · Horas produtivas sem alocação: <b>'+num(totals.unassigned)+' h</b>. Azul = produção simulada; verde = execução real.</p>'+
-        '<div class="sim-result-grid">'+services.map((m,j)=>{const t=TYPES[j],a=m.p?Math.min(100,m.a/m.p*100):0,b=m.p?Math.min(100-a,m.extra/m.p*100):0;return '<article class="sim-result-card"><h4>'+TYPE_ICONS[t]+esc(t)+'</h4><small>Conclusão projetada no horizonte</small><div class="sim-result-pct '+risk(m.after)+'">'+perc(m.after)+'</div><div class="sim-progress"><span class="actual" style="width:'+a+'%"></span><span class="future" style="width:'+b+'%"></span></div><dl>'+pair('Planejado',qty(m.p,t))+pair('Executado real',qty(m.a,t))+pair('Saldo inicial',qty(m.left,t))+pair('Capacidade teórica',qty(m.theoretical,t))+pair('Produção adicional estimada',qty(m.extra,t))+pair('Saldo após cenário',qty(m.remaining,t))+pair('Projeção +30 dias', '<span class="pill '+risk(m.plus30)+'">'+perc(m.plus30)+'</span>')+'</dl><div class="sim-eta">Conclusão: <b>'+esc(m.eta)+'</b></div></article>';}).join('')+'</div>'+
-        '<div class="tablewrap"><table><thead><tr><th>Tipo de turma</th><th class="num">Horas úteis</th><th class="num">Estrutural (un.)</th><th class="num">Poda (un.)</th><th class="num">Faixa (m²)</th></tr></thead><tbody>'+groups.map((g,i)=>'<tr><td><b>'+esc(g.name)+'</b> · '+num(g.count)+' turma(s)</td><td class="num">'+num(capacities[i].assigned)+'</td>'+capacities[i].capacity.map((v,j)=>'<td class="num">'+num(roundOutput(v,j))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'+
-        '<p class="sim-help"><b>Premissas:</b> capacidade teórica por turma × horas de turno × dias × % de execução × % alocado ÷ tempo médio. Os grupos começam na mesma data e encerram após seus dias disponíveis; o calendário não considera feriados. Horas são somadas por serviço; não há remanejamento automático de sobra, nem priorização de OS, UTD ou alimentador. O acréscimo é limitado ao saldo real. Projeção +30 dias considera apenas os dias disponíveis até '+fmt(limit30)+', 30 dias após a posição da base. Datas de conclusão só aparecem se o saldo for atendido no horizonte. Não representa autorização ou programação operacional.</p>';
+      $('simResults').innerHTML='<h3>Fechamento projetado em '+fmt(monthEnd)+'</h3><div class="sim-totals">'+metric('Turmas até o fechamento',num(result.teams))+metric('Horas de turno',num(result.monthHours)+' h')+metric('Horas de execução',num(result.monthProductive)+' h')+metric('Horas de deslocamento',num(result.monthTravel)+' h')+'</div><div class="sim-result-grid">'+services.map((m,j)=>{const t=TYPES[j],a=m.p?100*m.a/m.p:0,b=m.p?100*m.extra/m.p:0;return '<article class="sim-result-card"><h4>'+TYPE_ICONS[t]+esc(t)+'</h4><small>Conclusão projetada no fechamento</small><div class="sim-result-pct '+risk(m.after)+'">'+perc(m.after)+'</div><div class="sim-progress"><span class="actual" style="width:'+a+'%"></span><span class="future" style="width:'+b+'%"></span></div><dl>'+pair('Planejado',qty(m.p,t))+pair('Executado real',qty(m.a,t))+pair('Adicional até fim do mês',qty(m.extra,t))+pair('Saldo no fechamento',qty(m.remaining,t))+pair('Projeção +30 dias',perc(m.plus30))+'</dl><div class="sim-eta">Conclusão: <b>'+esc(m.eta)+'</b></div></article>';}).join('')+'</div><div class="tablewrap"><table class="sim-detail-table"><thead><tr><th>UTD / Equipe</th><th>Serviço</th><th>Real</th><th>Adicional no mês</th><th>Fechamento</th></tr></thead><tbody>'+details.map(d=>'<tr><td><b>'+esc(d.label)+'</b></td><td>'+esc(d.type)+'</td><td>'+qty(d.a,d.type)+'</td><td>'+qty(d.extra,d.type)+'</td><td><span class="pill '+risk(d.after)+'">'+perc(d.after)+'</span></td></tr>').join('')+'</tbody></table></div><p class="sim-help"><b>Premissas:</b> as turmas de cada UTD/responsabilidade atuam exclusivamente no seu recorte. A produção é limitada ao saldo, priorizando data de programação e, em empate, alimentador. A distribuição entre serviços é fixa; não há remanejamento automático. Não considera feriados nem restrições de campo. As datas de conclusão consideram todo o horizonte informado; a projeção +30 dias termina em '+fmt(limit30)+'. '+result.unassigned+' registros pendentes sem atribuição Próprio/EPS ficam sem produção adicional. Os pontos no mapa permanecem reais; as zonas indicam projeção. Não é uma programação de OS.</p>';
       $('simResults').hidden=false;
     }
     createSimGroups();
     $('demoBtn').onclick=openSim;
     $('simClose').onclick=closeSim;$('simBack').onclick=closeSim;
     $('simOverlay').addEventListener('click',e=>{if(e.target===$('simOverlay'))closeSim();});
-    $('simForm').addEventListener('input',()=>{$('simResults').hidden=true;$('simError').hidden=true;refreshSimGroupSummaries();});
-    $('simReset').onclick=()=>{createSimGroups();$('simStart').value='';$('simCalendar').value='all';$('simResults').hidden=true;$('simError').hidden=true;refreshSimScope();refreshSimGroupSummaries();};
+    $('simForm').addEventListener('input',()=>{invalidateSim();$('simError').hidden=true;refreshSimGroupSummaries();});
+    $('simReset').onclick=()=>{invalidateSim();selectedSimScope=0;createSimGroups();$('simStart').value='';$('simCalendar').value='all';$('simResults').hidden=true;$('simError').hidden=true;refreshSimScope();refreshSimGroupSummaries();};
     $('simForm').onsubmit=e=>{
-      e.preventDefault();$('simResults').hidden=true;$('simError').hidden=true;
+      e.preventDefault();invalidateSim();$('simError').hidden=true;
       try{
         const sc=getSimScope(),start=$('simStart').value,calendar=$('simCalendar').value;
         if(!sc.rs.length||!sc.stats.some(m=>m.p>0))throw Error('Não há base de serviços para simular neste recorte.');
-        if(!/^\d{4}-\d{2}-\d{2}$/.test(start)||start<add(sc.f.end,1)||!Number.isFinite(Date.parse(start)))throw Error('Selecione uma data de início posterior à posição da base.');
-        const groups=SIM_GROUPS.map((_,i)=>readSimGroup(i));
-        const result=simulateCapacity(groups,sc.stats,start,calendar,sc.f.end);
-        renderSimResults(result,groups,sc);$('simResults').scrollIntoView({block:'start',behavior:'auto'});
+        if(!/^\d{4}-\d{2}-\d{2}$/.test(start)||start<add(sc.f.end,1)||start>add(sc.f.end,366)||!Number.isFinite(Date.parse(start)))throw Error('Selecione uma data de início posterior à posição da base.');
+        const groups=SIM_CONFIGS.map((_,i)=>readSimGroup(i));
+        for(let i=0;i<groups.length;i++){try{validateSimGroup(groups[i]);}catch(err){chooseSimScope(groups[i].si);throw err;}}
+        const result=simulateCapacity(groups,sc,start,calendar);
+        simDraft=result;$('simView').disabled=false;renderSimResults(result,groups,sc);$('simResults').scrollIntoView({block:'start',behavior:'auto'});
       }catch(err){$('simError').textContent=err.message;$('simError').hidden=false;$('simError').scrollIntoView({block:'nearest'});}
     };
+    $('simView').onclick=()=>{if(!simDraft||simDraft.baseKey!==simScopeKey)return;scenario=simDraft;closeSim();render();$('scenarioExit').focus();};
+    $('scenarioEdit').onclick=openSim;
+    $('scenarioExit').onclick=()=>{scenario=null;invalidateSim();render();$('demoBtn').focus();};
     document.addEventListener('keydown',e=>{
       if($('simOverlay').hidden)return;
       if(e.key==='Escape'){e.preventDefault();closeSim();return;}
