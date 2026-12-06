@@ -129,11 +129,12 @@
 
     /* Layout Shell */
     .shell {
-      max-width: 2200px;
+      width: min(calc(100vw - 4px), 1920px);
+      max-width: none;
       margin: 0 auto;
-      padding: 16px 22px;
+      padding: 8px 10px;
       display: grid;
-      gap: 12px;
+      gap: 10px;
     }
 
     /* Header */
@@ -693,8 +694,8 @@
     /* Dashboard Main Split */
     .dashboard-grid {
       display: grid;
-      grid-template-columns: 1.56fr 1fr;
-      gap: 10px;
+      grid-template-columns: 1.72fr 1.08fr;
+      gap: 8px;
       min-width: 0;
       align-items: stretch;
     }
@@ -703,7 +704,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       grid-template-rows: auto 1fr;
-      gap: 10px;
+      gap: 8px;
       min-width: 0;
       align-items: stretch;
     }
@@ -848,9 +849,9 @@
     }
 
     .map {
-      height: 185px;
+      height: 172px;
       flex: 1;
-      min-height: 170px;
+      min-height: 158px;
       background: #e4eeea;
       border: 1px solid var(--line);
       border-radius: var(--radius-sm);
@@ -893,7 +894,7 @@
     }
 
     .mapnote {
-      font-size: 10.5px;
+      font-size: 10px;
       margin-top: 4px;
       line-height: 1.25;
       color: var(--ink-soft);
@@ -910,6 +911,29 @@
       font-size: 9px !important;
       background: rgba(255, 255, 255, 0.78) !important;
     }
+
+
+    .risk-label {
+      background: rgba(255,255,255,0.94);
+      border: 1px solid rgba(16,42,36,0.15);
+      box-shadow: 0 2px 6px rgba(16,42,36,0.10);
+      border-radius: 999px;
+      padding: 2px 7px;
+      color: var(--ink);
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+
+    .risk-label::before { display: none; }
+
+    .analysis-grid > .card:nth-child(1) { border-top: 3px solid var(--green); }
+    .analysis-grid > .card:nth-child(2) { border-top: 3px solid var(--lime); }
+    .analysis-grid > .card:nth-child(3) { border-top: 3px solid var(--teal); }
+    .analysis-grid > .card:nth-child(4) { border-top: 3px solid var(--warn); }
+    .mapstack > .mapcard:nth-child(1) { border-top: 3px solid var(--teal); }
+    .mapstack > .mapcard:nth-child(2) { border-top: 3px solid var(--warn); }
 
     /* Notices & Footer */
     .notice {
@@ -990,7 +1014,7 @@
     @media (min-width: 1000px) and (orientation: landscape) {
       body.fit-screen { overflow: hidden; }
       body.fit-screen #app {
-        width: 1600px;
+        width: 1810px;
         transform-origin: top left;
         position: absolute;
         left: 0;
@@ -1002,7 +1026,7 @@
       }
       body.fit-screen #app .dashboard-grid {
         min-height: 0;
-        grid-template-columns: 1.58fr 1fr;
+        grid-template-columns: 1.76fr 1.06fr;
         align-items: stretch;
       }
       body.fit-screen #app .analysis-grid {
@@ -1019,7 +1043,7 @@
       body.fit-screen #app .matrix th { font-size: 10px; padding: 4px 5px; }
       body.fit-screen #app .mapstack { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); min-height: 0; }
       body.fit-screen #app .mapcard { min-height: 0; }
-      body.fit-screen #app .map { height: 0; min-height: 155px; flex: 1 1 0; position: relative; }
+      body.fit-screen #app .map { height: 0; min-height: 148px; flex: 1 1 0; position: relative; }
       body.fit-screen #app .map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
       body.fit-screen #app .kcard { padding: 9px 11px; }
       body.fit-screen #app .mainnumber { font-size: 30px; }
@@ -1092,7 +1116,7 @@
       </div>
 
       <div class="right">
-        <span class="chip" id="identity">VISUALIZAÇÃO</span>
+        <span class="chip" id="identity">PAINEL TV</span>
         <span class="clock-pill" title="Horário local">
           <span class="pulse"></span>
           <span id="clock" class="strong">--:--</span>
@@ -1113,7 +1137,7 @@
     </header>
 
     <div class="toolbar">
-      <div id="cloudMsg" class="status">Conectando à publicação…</div>
+      <div id="cloudMsg" class="status">Carregando painel…</div>
       <span class="chip" id="period"></span>
       <details id="filterPanel">
         <summary>
@@ -1216,7 +1240,7 @@
 
         <article class="card mapcard">
           <div class="section">
-            <h2>Zonas de atenção por UTD</h2>
+            <h2>Zonas de atenção por alimentador</h2>
             <small>Projeção +30 dias</small>
           </div>
           <div id="riskMap" class="map"></div>
@@ -1224,7 +1248,7 @@
             <span class="legend-item green"><span class="legend-dot"></span>100%</span>
             <span class="legend-item yellow"><span class="legend-dot"></span>80–99,9%</span>
             <span class="legend-item red"><span class="legend-dot"></span>&lt;80%</span>
-            <small>Zonas indicativas</small>
+            <small>Rótulos visíveis</small>
           </div>
           <div id="geoRisk"></div>
         </article>
@@ -1274,7 +1298,7 @@
 
     const $ = id => document.getElementById(id);
     const D = 86400000;
-    let db = null, unsub = null, snapshot = null, rows = [], filters = null, loadGeneration = 0;
+    let snapshot = null, rows = [], filters = null, loadGeneration = 0, db = null, unsub = null, retryTimer = null, loadedPublication = null, loadingPublication = null, retryDelay = 5000;
 
     function iso(d = new Date()) {
       return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -1543,54 +1567,68 @@
       return { rows: rs, filters: f, meta: { demo: true, at: new Date().toISOString(), source: 'Simulação local' } };
     }
 
-    function subscribe() {
-      message('cloudMsg', 'Conectando à publicação…');
-      unsub = db.collection('pmsulPainel').doc('atual').onSnapshot(async s => {
-        let generation = ++loadGeneration;
-        if (!s.exists) {
-          message('cloudMsg', 'Nenhuma publicação no Firebase. Importe e publique pelo Admin.');
-          apply({ rows: [], filters: defaultFilters(), meta: { source: 'Sem publicação' } });
-          return;
+
+    function retrySync() {
+      if (retryTimer) return;
+      retryTimer = setTimeout(() => { retryTimer = null; connectPublication(); }, retryDelay);
+      retryDelay = Math.min(60000, retryDelay * 2);
+    }
+    function connectPublication() {
+      if (retryTimer) { clearTimeout(retryTimer); retryTimer = null; }
+      if (unsub) { unsub(); unsub = null; }
+      ++loadGeneration;
+      loadingPublication = null;
+      try {
+        if (!db) {
+          if (!window.firebase) throw Error('Serviço indisponível');
+          if (!firebase.apps.length) firebase.initializeApp(CONFIG);
+          db = firebase.firestore();
         }
-        let m = s.data();
-        if (m.schema !== 3 || !Number.isInteger(m.chunks) || m.chunks < 0 || m.chunks > 450 || typeof m.publication !== 'string') {
-          message('cloudMsg', 'Publicação incompatível.', 'bad');
-          return;
-        }
-        try {
-          let ref = db.collection('pmsulPublicacoes').doc(m.publication).collection('partes');
-          let parts = await Promise.all(Array.from({ length: m.chunks }, (_, i) => ref.doc(String(i).padStart(4, '0')).get()));
-          if (generation !== loadGeneration) return;
-          if (parts.some(p => !p.exists)) throw Error('Partes ausentes');
-          let rr = parts.flatMap(p => p.data().rows);
-          if (rr.length !== m.count) throw Error('Contagem divergente');
-          let incoming = { rows: rr, filters: m.filters, meta: m };
-          apply(incoming);
-          message('cloudMsg', (s.metadata.fromCache ? 'Cache local · ' : 'Firebase conectado · ') + num(rr.length) + ' registros publicados', 'ok');
-        } catch (e) {
-          if (generation === loadGeneration) message('cloudMsg', 'Falha ao carregar publicação: ' + e.message, 'bad');
-        }
-      }, e => message('cloudMsg', 'Falha no Firebase: ' + e.message, 'bad'));
+        unsub = db.collection('pmsulTV').doc('atual').onSnapshot(async s => {
+          if (!s.exists) {
+            ++loadGeneration; loadingPublication = null;
+            message('cloudMsg', loadedPublication ? 'Última publicação mantida · aguardando atualização' : 'Aguardando a primeira publicação pelo Admin.', loadedPublication ? '' : '');
+            return;
+          }
+          const m = s.data();
+          if (m.schema !== 3 || typeof m.publication !== 'string' || !/^[A-Za-z0-9]{20}$/.test(m.publication) || !Number.isInteger(m.chunks) || m.chunks < 1 || m.chunks > 450 || !Number.isInteger(m.count) || m.count < 1 || !m.filters) {
+            message('cloudMsg', 'Publicação incompatível. Últimos dados mantidos.', 'bad'); return;
+          }
+          if (m.publication === loadedPublication && !snapshot?.meta?.demo) { retryDelay=5000; message('cloudMsg', 'Painel sincronizado · ' + num(rows.length) + ' registros', 'ok'); return; }
+          if (m.publication === loadingPublication) return;
+          const generation = ++loadGeneration;
+          loadingPublication = m.publication;
+          try {
+            const ref = db.collection('pmsulTVPublicacoes').doc(m.publication).collection('partes');
+            const parts = await Promise.all(Array.from({length:m.chunks}, (_, j) => ref.doc(String(j).padStart(4,'0')).get()));
+            if (generation !== loadGeneration) return;
+            if (parts.some(p=>!p.exists || !Array.isArray(p.data().rows))) throw Error('Partes ausentes');
+            const rr = parts.flatMap(p=>p.data().rows);
+            if (rr.length !== m.count) throw Error('Contagem divergente');
+            apply({rows:rr, filters:m.filters, meta:{at:m.at,source:'Última atualização',demo:false}});
+            loadedPublication = m.publication; retryDelay=5000;
+            message('cloudMsg', 'Painel sincronizado · ' + num(rr.length) + ' registros', 'ok');
+          } catch(e) {
+            if (generation === loadGeneration) { message('cloudMsg', 'Não foi possível atualizar. Nova tentativa automática.', 'bad'); retrySync(); }
+          } finally { if(generation === loadGeneration) loadingPublication = null; }
+        }, () => { message('cloudMsg','Conexão indisponível. Nova tentativa automática.', 'bad'); retrySync(); });
+      } catch(e) { message('cloudMsg','Conexão indisponível. Nova tentativa automática.', 'bad'); retrySync(); }
     }
 
     function apply(s) {
       snapshot = s;
+      if(!s.meta?.demo) $('demoBtn').textContent='Simular dados';
       rows = s.rows;
       setFilters(s.filters || defaultFilters());
       onApplied(s);
     }
 
     function initPublic() {
-      $('identity').textContent = 'VISUALIZAÇÃO';
-      apply({ rows: [], filters: defaultFilters(), meta: { source: 'Aguardando publicação' } });
-      try {
-        if (!window.firebase) throw Error('SDK Firebase não carregado. Verifique a internet e recarregue.');
-        firebase.initializeApp(CONFIG);
-        db = firebase.firestore();
-        subscribe();
-      } catch (e) {
-        message('cloudMsg', e.message, 'bad');
-      }
+      $('identity').textContent = 'PAINEL TV';
+      apply({rows:[],filters:defaultFilters(),meta:{source:'Aguardando publicação'}});
+      message('cloudMsg','Carregando painel…');
+      connectPublication();
+      window.addEventListener('online', connectPublication);
     }
 
     let tv = false, leaf = {}, layers = {}, fitFrame = 0;
@@ -1624,7 +1662,7 @@
       $('otherNotice').textContent = other.length + ' registros de outros defeitos no escopo (Extras, Check Elo ou outros). Use o filtro Defeito para visualizar sem misturar unidades.';
 
       let m = snapshot?.meta || {};
-      $('source').textContent = (m.demo ? 'DEMONSTRAÇÃO · ' : '') + (m.source || 'Publicação') + ' · ' + (m.at ? new Date(m.at).toLocaleString('pt-BR') : 'Ainda não publicada');
+      $('source').textContent = (m.demo ? 'DEMONSTRAÇÃO · ' : '') + (m.source || 'Publicação pública') + ' · ' + (m.at ? new Date(m.at).toLocaleString('pt-BR') : 'Ainda não disponível');
       requestFit(true);
     }
 
@@ -1683,7 +1721,7 @@
           let y = 45 + (maxLat - p.lat) / dy * 270;
           return '<circle cx="' + x + '" cy="' + y + '" r="' + (zones ? 24 : 3.5) + '" fill="' + p.color + '" fill-opacity="' + (zones ? 0.28 : 0.85) + '" stroke="' + p.color + '" stroke-width="' + (zones ? 2 : 1) + '">' +
             '<title>' + esc(p.name) + '</title></circle>' +
-            (zones ? '<text x="' + x + '" y="' + (y - 29) + '" text-anchor="middle" fill="#102a24" font-weight="700" font-size="12">' + esc(p.name) + '</text>' : '');
+            (zones ? '<text x="' + x + '" y="' + (y - 29) + '" text-anchor="middle" fill="#102a24" font-weight="800" font-size="11">' + esc(p.label || p.name) + '</text>' : '');
         }).join('') +
       '</svg>';
     }
@@ -1707,9 +1745,13 @@
       layer.clearLayers();
       for (let p of points) {
         let shape = zones
-          ? L.circleMarker([p.lat, p.lon], { radius: 26, color: p.color, fillColor: p.color, fillOpacity: 0.30, weight: 2.5 })
+          ? L.circleMarker([p.lat, p.lon], { radius: 22, color: p.color, fillColor: p.color, fillOpacity: 0.26, weight: 2.4 })
           : L.circleMarker([p.lat, p.lon], { radius: 4, color: p.color, fillColor: p.color, fillOpacity: 0.85, weight: 1 });
-        shape.bindTooltip(esc(p.name));
+        if (zones) {
+          shape.bindTooltip(esc(p.label || p.name), { permanent: true, direction: 'top', offset: [0, -12], className: 'risk-label' });
+        } else {
+          shape.bindTooltip(esc(p.name));
+        }
         shape.addTo(layer);
       }
       map.invalidateSize();
@@ -1736,22 +1778,36 @@
 
       $('geoCount').textContent = num(geo.length) + ' / ' + num(rs.length) + ' registros';
 
-      let text = UTDS.map(u => {
-        let a = rs.filter(r => r.utd === u), g = a.filter(validGeo), w = worst(a, f);
-        if (g.length) {
-          z.push({
-            lat: g.reduce((s, r) => s + r.lat, 0) / g.length,
-            lon: g.reduce((s, r) => s + r.lon, 0) / g.length,
-            color: COLORS[w.risk],
-            name: u + ' · ' + perc(w.projection)
-          });
-        }
-        return '<span class="' + w.risk + '"><b>' + u + '</b> ' + perc(w.projection) + ' <span style="color:var(--mut)">(' + g.length + '/' + a.length + ')</span></span>';
+      let groups = [...new Set(rs.map(r => r.feeder).filter(Boolean))].map(feeder => ({
+        feeder,
+        rows: rs.filter(r => r.feeder === feeder),
+        geo: rs.filter(r => r.feeder === feeder && validGeo(r))
+      })).filter(g => g.geo.length);
+      groups.sort((a, b) => {
+        let pa = worst(a.rows, f).projection ?? -1;
+        let pb = worst(b.rows, f).projection ?? -1;
+        return pa - pb || a.feeder.localeCompare(b.feeder, 'pt-BR');
+      });
+      z = groups.slice(0, 10).map(g => {
+        let w = worst(g.rows, f);
+        return {
+          lat: g.geo.reduce((s, r) => s + r.lat, 0) / g.geo.length,
+          lon: g.geo.reduce((s, r) => s + r.lon, 0) / g.geo.length,
+          color: COLORS[w.risk],
+          label: g.feeder,
+          name: g.feeder + ' · ' + perc(w.projection) + ' · ' + g.geo.length + ' pts'
+        };
+      });
+
+      let text = groups.slice(0, 8).map(g => {
+        let w = worst(g.rows, f);
+        return '<span class="' + w.risk + '"><b>' + esc(g.feeder) + '</b> ' + perc(w.projection) + ' <span style="color:var(--mut)">(' + g.geo.length + ' pts)</span></span>';
       }).join('');
+      if (!text) text = '<span class="none"><b>Sem alimentadores georreferenciados</b></span>';
 
       $('geoRisk').innerHTML = '<div class="mapnote">' + text + '</div>';
       mapLayer('pointMap', pts, false, pts);
-      mapLayer('riskMap', z, true, pts);
+      mapLayer('riskMap', z, true, z.length ? z : pts);
     }
 
     $('tv').onclick = () => {
@@ -1763,8 +1819,10 @@
     };
 
     $('demoBtn').onclick = () => {
-      loadGeneration++;
+      if(snapshot?.meta?.demo){ connectPublication(); return; }
+      loadGeneration++; loadingPublication=null;
       apply(demoData());
+      $('demoBtn').textContent='Voltar à publicação';
       message('cloudMsg', 'Modo de simulação ativo · ' + num(rows.length) + ' registros fictícios', 'ok');
     };
 
