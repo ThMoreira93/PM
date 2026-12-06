@@ -1093,6 +1093,73 @@
       #app .matrix td b { font-size: 13.5px; }
       #app .foot { display: grid; }
     }
+
+    /* Planejamento de capacidade: independente da publicação operacional */
+    body.tv #demoBtn { display: inline-flex; }
+    #demoBtn { color: var(--green-dark); border-color: var(--green-border); background: var(--green-bg); }
+    .sim-overlay { position: fixed; inset: 0; z-index: 10000; background: rgba(12,38,32,.55); display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .sim-window { width: 1160px; max-width: 100%; max-height: 95vh; display: flex; flex-direction: column; background: #f0f5f3; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 22px 80px #102a2440; overflow: hidden; }
+    .sim-head { display:flex; align-items:center; gap:12px; padding: 14px 20px; background: #075842; color:white; flex-shrink:0; }
+    .sim-head h2 { color:white; font-size:20px; line-height:1.2; }
+    .sim-head small { color:#d3eee4; font-size:12px; }
+    .sim-head .sim-title { flex:1; }
+    .sim-head button { background:#ffffff18; border-color:#ffffff55; color:white; font-size:20px; min-width:40px; }
+    .sim-body { overflow:auto; padding:16px 20px; min-height:0; overscroll-behavior:contain; }
+    .sim-footer { padding:10px 20px; display:flex; align-items:center; justify-content:space-between; gap:10px; background:white; border-top:1px solid var(--line); flex-shrink:0; flex-wrap:wrap; }
+    .sim-footer small { flex:1; min-width:180px; }
+    .sim-context { background:white; border:1px solid var(--line); border-left:4px solid var(--green); border-radius:10px; padding:10px 12px; margin-bottom:12px; }
+    .sim-context strong { display:block; font-size:13px; }
+    .sim-context p { margin-top:4px; color:var(--mut); font-size:12px; overflow-wrap:anywhere; }
+    .sim-context .sim-balances { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:9px; }
+    .sim-balances div { background:var(--paper-subtle); padding:7px 9px; border-radius:7px; }
+    .sim-balances b { display:block; font-size:17px; }
+    .sim-settings { display:flex; flex-wrap:wrap; gap:10px; align-items:end; margin-bottom:12px; }
+    .sim-settings label { flex:1 1 200px; }
+    .sim-settings input,.sim-settings select { width:100%; }
+    .sim-label { display:grid; gap:4px; color:var(--ink-soft); font-size:11.5px; font-weight:700; min-width:0; }
+    .sim-label input,.sim-label select { width:100%; min-width:0; background:white; font-size:14px; font-weight:600; padding:7px 9px; }
+    .sim-group-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+    .sim-group { border:1px solid var(--line); background:white; border-radius:12px; overflow:hidden; min-width:0; }
+    .sim-group-head { display:flex; align-items:center; gap:8px; padding:10px 12px; border-bottom:1px solid var(--line); background:#e5f4ec; color:#075842; font-size:15px; font-weight:800; }
+    .sim-group:nth-child(2) .sim-group-head { background:#eef4df; color:#526f1c; }
+    .sim-group:nth-child(3) .sim-group-head { background:#e2f1f7; color:#0e6680; }
+    .sim-group-inner { padding:11px; }
+    .sim-params { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+    .sim-params .sim-label:first-child { grid-column:1/-1; }
+    .sim-allocation { margin-top:12px; border-top:1px solid var(--line); padding-top:9px; }
+    .sim-alloc-grid { display:grid; grid-template-columns:minmax(72px,1fr) minmax(54px,.7fr) minmax(72px,.9fr); gap:5px; align-items:center; }
+    .sim-alloc-grid input { width:100%; padding:6px; font-size:13px; font-weight:600; }
+    .sim-alloc-grid small { font-size:10px; line-height:1.2; }
+    .sim-service-name { font-size:11px; font-weight:700; }
+    .sim-group-summary { margin-top:10px; padding:7px 8px; background:#f1f6f4; border-radius:7px; color:var(--ink-soft); font-size:11px; line-height:1.4; }
+    .sim-help { margin:10px 0; font-size:11.5px; color:var(--mut); line-height:1.45; }
+    .sim-result { margin-top:16px; padding-top:14px; border-top:2px solid var(--line-strong); }
+    .sim-result h3 { font-size:16px; margin-bottom:8px; }
+    .sim-totals { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-bottom:10px; }
+    .sim-total { background:white; border:1px solid var(--line); border-radius:8px; padding:9px; }
+    .sim-total b { display:block; font-size:21px; line-height:1.2; color:var(--green-dark); }
+    .sim-total small { display:block; }
+    .sim-result-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+    .sim-result-card { background:white; border:1px solid var(--line); border-top:4px solid var(--green); border-radius:10px; padding:12px; }
+    .sim-result-card:nth-child(2) { border-top-color:var(--lime); }
+    .sim-result-card:nth-child(3) { border-top-color:var(--teal); }
+    .sim-result-card h4 { margin:0 0 6px; font-size:14px; display:flex; align-items:center; gap:6px; }
+    .sim-result-pct { font-size:29px; font-weight:800; line-height:1.15; }
+    .sim-progress { height:9px; border-radius:8px; background:#e4ece9; display:flex; overflow:hidden; margin:8px 0; }
+    .sim-progress .actual { background:#077457; } .sim-progress .future { background:#68a9c8; }
+    .sim-result-card dl { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:5px 8px; margin:10px 0 0; font-size:11.5px; }
+    .sim-result-card dt { color:var(--mut); } .sim-result-card dd { margin:0; text-align:right; font-weight:700; }
+    .sim-result-card .sim-eta { padding:8px; margin-top:9px; background:#f0f6f3; border-radius:6px; font-size:12px; }
+    .sim-result .tablewrap { background:white; margin-top:10px; }
+    .sim-result table { min-width:530px; font-size:12px; }
+    .sim-result td,.sim-result th { padding:7px 8px; }
+    .sim-result .num { text-align:right; }
+    #simError { margin:10px 0; }
+    body.sim-open { overflow:hidden; }
+    @media(max-width:820px) { .sim-group-grid,.sim-result-grid {grid-template-columns:1fr;} .sim-overlay {padding:6px;} .sim-window{max-height:98vh;} .sim-head,.sim-footer{padding:10px 12px;} .sim-body{padding:12px;} .sim-totals{grid-template-columns:repeat(2,minmax(0,1fr));} }
+    @media(max-width:440px) { .sim-head h2{font-size:17px;} .sim-context .sim-balances{grid-template-columns:1fr;} .sim-footer button{flex:1;} .sim-alloc-grid{grid-template-columns:minmax(80px,1fr) minmax(65px,.7fr) minmax(75px,.9fr);} }
+    @media(prefers-reduced-motion:reduce) { .sim-overlay * { scroll-behavior:auto!important; } }
+
   </style>
 </head>
 <body>
@@ -1260,11 +1327,40 @@
     <footer class="foot">
       <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
         <span id="source"></span>
-        <button type="button" id="demoBtn" style="padding: 3px 8px; font-size: 10.5px;">Simular dados</button>
+        <button type="button" id="demoBtn" style="padding: 3px 8px; font-size: 10.5px;"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 4 2 5-6"/></svg><span>Simular dados</span></button>
       </div>
       <span>% período = executado no intervalo / escopo · projeção linear em dias corridos.</span>
     </footer>
   </main>
+
+  <div id="simOverlay" class="sim-overlay" hidden>
+    <section class="sim-window" role="dialog" aria-modal="true" aria-labelledby="simHeading" tabindex="-1">
+      <div class="sim-head">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 15l3-4 3 2 4-6M7 18h10"/></svg>
+        <div class="sim-title"><h2 id="simHeading">Simulador de capacidade operacional</h2><small>Planejamento de equipes · cenário local, sem alterar a publicação</small></div>
+        <button type="button" id="simClose" aria-label="Fechar simulador">×</button>
+      </div>
+      <div class="sim-body" id="simBody">
+        <div class="sim-context" id="simContext"></div>
+        <form id="simForm">
+          <div class="sim-settings">
+            <label class="sim-label">Início da simulação<input type="date" id="simStart" required></label>
+            <label class="sim-label">Calendário de trabalho<select id="simCalendar"><option value="all">Todos os dias</option><option value="week">Segunda a sexta</option><option value="sat">Segunda a sábado</option></select></label>
+            <button type="button" id="simReset">Restaurar parâmetros</button>
+          </div>
+          <div id="simGroups" class="sim-group-grid"></div>
+          <p class="sim-help">Preencha as horas de turno por turma e os dias disponíveis. Informe o percentual do turno em execução e deslocamento (a diferença fica para outras atividades). Distribua a <b>parcela de execução</b> entre os serviços, até 100%. Tempos médios em minutos por unidade de estrutural/poda ou por 100 m² de faixa. Os valores iniciais são apenas exemplos editáveis.</p>
+          <div id="simError" class="notice" role="alert" hidden></div>
+        </form>
+        <section id="simResults" class="sim-result" aria-live="polite" hidden></section>
+      </div>
+      <div class="sim-footer">
+        <small>Os indicadores reais e mapas do painel continuam sincronizados normalmente.</small>
+        <button type="button" id="simBack">Voltar ao painel</button>
+        <button class="primary" type="submit" form="simForm" id="simRun">Calcular simulação</button>
+      </div>
+    </section>
+  </div>
 
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
@@ -1540,34 +1636,6 @@
       }).join('');
     }
 
-    function demoData() {
-      let m = iso().slice(0, 7), f = defaultFilters(m), rs = [];
-      let centers = [[-14.79, -39.04], [-14.79, -39.28], [-14.13, -39.73]];
-      for (let i = 0; i < 144; i++) {
-        let u = i % 3;
-        let t = TYPES[Math.floor(i / 3) % 3];
-        let b = i % 5 === 0;
-        let isDone = i % 3 !== 0;
-        rs.push({
-          id: 'DEMO-' + (i + 1),
-          utd: UTDS[u],
-          team: b ? 'Potencial próprio' : i % 2 ? 'EPS' : 'Próprio',
-          plans: i % 4 === 0 ? ['Verão 1', 'Plano Extra'] : i % 2 ? ['Verão 1'] : ['Plano Extra'],
-          origin: b ? 'Backlog' : 'Carteira',
-          type: t,
-          qty: t === TYPES[2] ? 320 + (i % 9) * 45 : 1 + (i % 6),
-          month: b ? '' : m,
-          program: b ? '' : m + '-01',
-          executed: isDone ? f.start : '',
-          feeder: 'ALIM-' + UTDS[u].slice(0, 3) + '-0' + ((i % 4) + 1),
-          lat: centers[u][0] + Math.sin(i * 1.3) * 0.14,
-          lon: centers[u][1] + Math.cos(i * 1.7) * 0.14
-        });
-      }
-      return { rows: rs, filters: f, meta: { demo: true, at: new Date().toISOString(), source: 'Simulação local' } };
-    }
-
-
     function retrySync() {
       if (retryTimer) return;
       retryTimer = setTimeout(() => { retryTimer = null; connectPublication(); }, retryDelay);
@@ -1594,7 +1662,7 @@
           if (m.schema !== 3 || typeof m.publication !== 'string' || !/^[A-Za-z0-9]{20}$/.test(m.publication) || !Number.isInteger(m.chunks) || m.chunks < 1 || m.chunks > 450 || !Number.isInteger(m.count) || m.count < 1 || !m.filters) {
             message('cloudMsg', 'Publicação incompatível. Últimos dados mantidos.', 'bad'); return;
           }
-          if (m.publication === loadedPublication && !snapshot?.meta?.demo) { retryDelay=5000; message('cloudMsg', 'Painel sincronizado · ' + num(rows.length) + ' registros', 'ok'); return; }
+          if (m.publication === loadedPublication) { retryDelay=5000; message('cloudMsg', 'Painel sincronizado · ' + num(rows.length) + ' registros', 'ok'); return; }
           if (m.publication === loadingPublication) return;
           const generation = ++loadGeneration;
           loadingPublication = m.publication;
@@ -1605,7 +1673,7 @@
             if (parts.some(p=>!p.exists || !Array.isArray(p.data().rows))) throw Error('Partes ausentes');
             const rr = parts.flatMap(p=>p.data().rows);
             if (rr.length !== m.count) throw Error('Contagem divergente');
-            apply({rows:rr, filters:m.filters, meta:{at:m.at,source:'Última atualização',demo:false}});
+            apply({rows:rr, filters:m.filters, meta:{at:m.at,source:'Última atualização',demo:false, revision:m.publication}});
             loadedPublication = m.publication; retryDelay=5000;
             message('cloudMsg', 'Painel sincronizado · ' + num(rr.length) + ' registros', 'ok');
           } catch(e) {
@@ -1617,7 +1685,6 @@
 
     function apply(s) {
       snapshot = s;
-      if(!s.meta?.demo) $('demoBtn').textContent='Simular dados';
       rows = s.rows;
       setFilters(s.filters || defaultFilters());
       onApplied(s);
@@ -1663,6 +1730,7 @@
 
       let m = snapshot?.meta || {};
       $('source').textContent = (m.demo ? 'DEMONSTRAÇÃO · ' : '') + (m.source || 'Publicação pública') + ' · ' + (m.at ? new Date(m.at).toLocaleString('pt-BR') : 'Ainda não disponível');
+      if (!$('simOverlay').hidden) refreshSimScope(true);
       requestFit(true);
     }
 
@@ -1818,18 +1886,153 @@
       requestFit(true);
     };
 
-    $('demoBtn').onclick = () => {
-      if(snapshot?.meta?.demo){ connectPublication(); return; }
-      loadGeneration++; loadingPublication=null;
-      apply(demoData());
-      $('demoBtn').textContent='Voltar à publicação';
-      message('cloudMsg', 'Modo de simulação ativo · ' + num(rows.length) + ' registros fictícios', 'ok');
+
+    const SIM_GROUPS = [
+      {name:'Linha viva', icon:'Estrutural', defaults:[100,0,0], times:[60,20,30]},
+      {name:'Poda', icon:'Poda', defaults:[0,100,0], times:[60,15,30]},
+      {name:'Turma leve', icon:'Estrutural', defaults:[100,0,0], times:[45,20,30]}
+    ];
+    const SIM_UNITS = [1,1,100];
+    const simId = (g,k) => 'sim-'+g+'-'+k;
+    let simScopeKey = '', simReturnFocus = null;
+    function simInput(g,k,value,min,max,step,desc) {
+      return '<input type="number" id="'+simId(g,k)+'" value="'+value+'" min="'+min+'" max="'+max+'" step="'+step+'" required aria-label="'+esc(SIM_GROUPS[g].name+' · '+desc)+'">';
+    }
+    function createSimGroups() {
+      $('simGroups').innerHTML = SIM_GROUPS.map((g,i)=>{
+        const label=(k,t,v,min,max,step)=>'<label class="sim-label">'+t+simInput(i,k,v,min,max,step,t)+'</label>';
+        return '<article class="sim-group"><div class="sim-group-head">'+TYPE_ICONS[g.icon]+esc(g.name)+'</div><div class="sim-group-inner">'+
+          '<div class="sim-params">'+label('count','Quantidade de turmas',1,0,10000,1)+label('hours','Horas de turno / dia',8,0,24,.25)+label('days','Dias disponíveis',20,0,366,1)+label('execution','Execução (% do turno)',65,0,100,.1)+label('travel','Deslocamento (% do turno)',25,0,100,.1)+'</div>'+
+          '<div class="sim-allocation"><div class="sim-alloc-grid"><small><b>Serviço</b></small><small><b>% da execução</b></small><small><b>Tempo médio</b></small>'+TYPES.map((t,j)=>'<span class="sim-service-name">'+esc(t)+'<br><small>min/'+(j===2?'100 m²':'un.')+'</small></span>'+simInput(i,'share'+j,g.defaults[j],0,100,.1,'Percentual de execução · '+t)+simInput(i,'time'+j,g.times[j],.01,100000,.01,'Minutos por '+(j===2?'100 m²':'unidade')+' · '+t)).join('')+'</div></div><div class="sim-group-summary" id="'+simId(i,'summary')+'"></div></div></article>';
+      }).join('');
+    }
+    function readSimGroup(i) {
+      const v=k=>Number($(simId(i,k)).value);
+      return {name:SIM_GROUPS[i].name,count:v('count'),hours:v('hours'),days:v('days'),execution:v('execution'),travel:v('travel'),share:TYPES.map((_,j)=>v('share'+j)),times:TYPES.map((_,j)=>v('time'+j))};
+    }
+    function validateSimGroup(g) {
+      if (![g.count,g.hours,g.days,g.execution,g.travel,...g.share,...g.times].every(Number.isFinite)) throw Error(g.name+': informe valores numéricos válidos.');
+      if (!Number.isInteger(g.count)||g.count<0||g.count>10000||!Number.isInteger(g.days)||g.days<0||g.days>366||g.hours<0||g.hours>24) throw Error(g.name+': confira quantidade, turno e dias.');
+      if (g.execution<0||g.travel<0||g.execution+g.travel>100+1e-8) throw Error(g.name+': execução + deslocamento não podem ultrapassar 100% do turno.');
+      if (g.share.some(x=>x<0||x>100)||g.share.reduce((a,b)=>a+b,0)>100+1e-8) throw Error(g.name+': a soma das alocações não pode ultrapassar 100% da execução.');
+      if (g.times.some(x=>x<=0)) throw Error(g.name+': os tempos médios precisam ser positivos.');
+      if (g.count>0&&g.days>0&&g.hours<=0) throw Error(g.name+': informe horas de turno maiores que zero.');
+    }
+    function groupCapacity(g) {
+      const total=g.count*g.hours*g.days, productive=total*g.execution/100, travel=total*g.travel/100;
+      const assigned=productive*g.share.reduce((a,b)=>a+b,0)/100;
+      const daily=g.share.map((x,j)=>g.count*g.hours*g.execution/100*x/100*60/g.times[j]*SIM_UNITS[j]);
+      return {total,productive,travel,other:Math.max(0,total-productive-travel),assigned,unassigned:Math.max(0,productive-assigned),daily,capacity:daily.map(v=>v*g.days)};
+    }
+    function refreshSimGroupSummaries() {
+      SIM_GROUPS.forEach((_,i)=>{
+        const g=readSimGroup(i),el=$(simId(i,'summary'));
+        try {validateSimGroup(g);const c=groupCapacity(g);el.innerHTML='<b>'+num(c.productive)+' h</b> de execução no horizonte · '+num(c.travel)+' h de deslocamento<br>'+num(Math.max(0,100-g.execution-g.travel))+'% outras atividades · '+num(c.unassigned)+' h produtivas sem alocação';}
+        catch(e){el.textContent=e.message;}
+      });
+    }
+    function getSimScope() {
+      const f={...filters}, rs=selectRows(rows,f);
+      return {f,rs,stats:TYPES.map(t=>metrics(rs.filter(r=>r.type===t),f))};
+    }
+    function refreshSimScope(invalidate=false) {
+      if(!filters) return;
+      const sc=getSimScope(), f=sc.f;
+      const key=JSON.stringify([snapshot?.meta?.revision,snapshot?.meta?.at,f,sc.stats.map(m=>[m.p,m.a]),sc.rs.length]);
+      if(invalidate&&key!==simScopeKey) $('simResults').hidden=true;
+      simScopeKey=key;
+      const minDate=add(f.end,1);
+      $('simStart').min=minDate;
+      if(!$('simStart').value||$('simStart').value<minDate) $('simStart').value=iso()>minDate?iso():minDate;
+      const desc=[f.origin, f.utd==='Todos'?'Setor Sul':f.utd, f.plan==='Todos'?'Todos os planos':f.plan, f.team==='Todos'?'Todas as equipes':f.team, f.type==='Todos'?'Todos os defeitos':f.type, f.feeder==='Todos'?'Todos os alimentadores':f.feeder].join(' · ');
+      $('simContext').innerHTML='<strong>Saldo real do escopo selecionado · posição em '+esc(fmt(f.end))+'</strong><p>'+esc(desc)+'</p><div class="sim-balances">'+TYPES.map((t,j)=>'<div><small>'+esc(t)+'</small><b>'+qty(sc.stats[j].left,t)+'</b></div>').join('')+'</div>'+(!sc.rs.length?'<p>Sem registros no recorte. Aguarde uma publicação ou ajuste os filtros do painel.</p>':'');
+      $('simRun').disabled=!sc.rs.length||!sc.stats.some(m=>m.p>0);
+    }
+    function openSim() {
+      simReturnFocus=document.activeElement;
+      $('simOverlay').hidden=false;document.body.classList.add('sim-open');
+      $('app').setAttribute('aria-hidden','true');if('inert' in $('app')) $('app').inert=true;
+      $('simError').hidden=true;refreshSimScope(true);refreshSimGroupSummaries();
+      $('simClose').focus();
+    }
+    function closeSim() {
+      $('simOverlay').hidden=true;document.body.classList.remove('sim-open');
+      $('app').removeAttribute('aria-hidden');if('inert' in $('app')) $('app').inert=false;
+      if(simReturnFocus) simReturnFocus.focus();
+    }
+    function isWorkday(date,calendar) {
+      const day=new Date(date+'T00:00:00Z').getUTCDay();
+      return calendar==='all'||(calendar==='sat'?day!==0:day!==0&&day!==6);
+    }
+    function workDates(start,days,calendar) {
+      const dates=[];let d=start;
+      while(dates.length<days){if(isWorkday(d,calendar))dates.push(d);d=add(d,1);}
+      return dates;
+    }
+    function roundOutput(q,j) {return j===2?Math.floor((q+1e-8)*100)/100:Math.floor(q+1e-8);}
+    function simulateCapacity(groups,stats,start,calendar,cutoff) {
+      groups.forEach(validateSimGroup);
+      const capacities=groups.map(groupCapacity), maxDays=Math.max(0,...groups.filter(g=>g.count>0).map(g=>g.days));
+      const dates=workDates(start,maxDays,calendar), limit30=add(cutoff,30);
+      const cumul=[0,0,0], eta=stats.map(m=>m.p&&!m.left?'Concluído':null), at30=[0,0,0];
+      for(let d=0;d<dates.length;d++){
+        for(let j=0;j<3;j++){
+          cumul[j]+=capacities.reduce((sum,c,i)=>sum+(d<groups[i].days?c.daily[j]:0),0);
+          if(dates[d]<=limit30) at30[j]=cumul[j];
+          if(!eta[j]&&stats[j].p>0&&roundOutput(cumul[j],j)+1e-8>=stats[j].left) eta[j]=fmt(dates[d]);
+        }
+      }
+      const services=stats.map((m,j)=>{
+        const theoretical=roundOutput(cumul[j],j), extra=Math.min(m.left,theoretical), remaining=Math.max(0,m.left-extra);
+        return {p:m.p,a:m.a,left:m.left,theoretical,extra,remaining,after:m.p?(m.a+extra)/m.p*100:null,plus30:m.p?(m.a+Math.min(m.left,roundOutput(at30[j],j)))/m.p*100:null,eta:eta[j]||(!m.p?'Sem escopo':'Não conclui no horizonte'),daily:capacities.reduce((sum,c,i)=>sum+(groups[i].days>0?c.daily[j]:0),0)};
+      });
+      const totals=capacities.reduce((a,c)=>{for(const k of ['total','productive','travel','other','assigned','unassigned'])a[k]+=c[k];return a;},{total:0,productive:0,travel:0,other:0,assigned:0,unassigned:0});
+      return {capacities,services,totals,dates,limit30,teams:groups.filter(g=>g.days>0&&g.hours>0).reduce((a,g)=>a+g.count,0)};
+    }
+    function renderSimResults(result,groups,sc) {
+      const {services,totals,capacities,dates,limit30,teams}=result;
+      const risk=p=>p==null?'none':p>=99.999999?'green':p>=80?'yellow':'red';
+      const metric=(name,val)=>'<div class="sim-total"><small>'+name+'</small><b>'+val+'</b></div>';
+      const pair=(label,v)=>'<dt>'+label+'</dt><dd>'+v+'</dd>';
+      $('simResults').innerHTML='<h3>Resultado da simulação · '+(dates.length?fmt(dates[0])+' a '+fmt(dates[dates.length-1]):'Sem dias disponíveis')+'</h3><div class="sim-totals">'+metric('Turmas com dias disponíveis',num(teams))+metric('Horas de turno',num(totals.total)+' h')+metric('Horas produtivas',num(totals.productive)+' h')+metric('Horas de deslocamento',num(totals.travel)+' h')+'</div>'+
+        '<p class="sim-help">Outras atividades: <b>'+num(totals.other)+' h</b> · Horas de execução alocadas: <b>'+num(totals.assigned)+' h</b> · Horas produtivas sem alocação: <b>'+num(totals.unassigned)+' h</b>. Azul = produção simulada; verde = execução real.</p>'+
+        '<div class="sim-result-grid">'+services.map((m,j)=>{const t=TYPES[j],a=m.p?Math.min(100,m.a/m.p*100):0,b=m.p?Math.min(100-a,m.extra/m.p*100):0;return '<article class="sim-result-card"><h4>'+TYPE_ICONS[t]+esc(t)+'</h4><small>Conclusão projetada no horizonte</small><div class="sim-result-pct '+risk(m.after)+'">'+perc(m.after)+'</div><div class="sim-progress"><span class="actual" style="width:'+a+'%"></span><span class="future" style="width:'+b+'%"></span></div><dl>'+pair('Planejado',qty(m.p,t))+pair('Executado real',qty(m.a,t))+pair('Saldo inicial',qty(m.left,t))+pair('Capacidade teórica',qty(m.theoretical,t))+pair('Produção adicional estimada',qty(m.extra,t))+pair('Saldo após cenário',qty(m.remaining,t))+pair('Projeção +30 dias', '<span class="pill '+risk(m.plus30)+'">'+perc(m.plus30)+'</span>')+'</dl><div class="sim-eta">Conclusão: <b>'+esc(m.eta)+'</b></div></article>';}).join('')+'</div>'+
+        '<div class="tablewrap"><table><thead><tr><th>Tipo de turma</th><th class="num">Horas úteis</th><th class="num">Estrutural (un.)</th><th class="num">Poda (un.)</th><th class="num">Faixa (m²)</th></tr></thead><tbody>'+groups.map((g,i)=>'<tr><td><b>'+esc(g.name)+'</b> · '+num(g.count)+' turma(s)</td><td class="num">'+num(capacities[i].assigned)+'</td>'+capacities[i].capacity.map((v,j)=>'<td class="num">'+num(roundOutput(v,j))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'+
+        '<p class="sim-help"><b>Premissas:</b> capacidade teórica por turma × horas de turno × dias × % de execução × % alocado ÷ tempo médio. Os grupos começam na mesma data e encerram após seus dias disponíveis; o calendário não considera feriados. Horas são somadas por serviço; não há remanejamento automático de sobra, nem priorização de OS, UTD ou alimentador. O acréscimo é limitado ao saldo real. Projeção +30 dias considera apenas os dias disponíveis até '+fmt(limit30)+', 30 dias após a posição da base. Datas de conclusão só aparecem se o saldo for atendido no horizonte. Não representa autorização ou programação operacional.</p>';
+      $('simResults').hidden=false;
+    }
+    createSimGroups();
+    $('demoBtn').onclick=openSim;
+    $('simClose').onclick=closeSim;$('simBack').onclick=closeSim;
+    $('simOverlay').addEventListener('click',e=>{if(e.target===$('simOverlay'))closeSim();});
+    $('simForm').addEventListener('input',()=>{$('simResults').hidden=true;$('simError').hidden=true;refreshSimGroupSummaries();});
+    $('simReset').onclick=()=>{createSimGroups();$('simStart').value='';$('simCalendar').value='all';$('simResults').hidden=true;$('simError').hidden=true;refreshSimScope();refreshSimGroupSummaries();};
+    $('simForm').onsubmit=e=>{
+      e.preventDefault();$('simResults').hidden=true;$('simError').hidden=true;
+      try{
+        const sc=getSimScope(),start=$('simStart').value,calendar=$('simCalendar').value;
+        if(!sc.rs.length||!sc.stats.some(m=>m.p>0))throw Error('Não há base de serviços para simular neste recorte.');
+        if(!/^\d{4}-\d{2}-\d{2}$/.test(start)||start<add(sc.f.end,1)||!Number.isFinite(Date.parse(start)))throw Error('Selecione uma data de início posterior à posição da base.');
+        const groups=SIM_GROUPS.map((_,i)=>readSimGroup(i));
+        const result=simulateCapacity(groups,sc.stats,start,calendar,sc.f.end);
+        renderSimResults(result,groups,sc);$('simResults').scrollIntoView({block:'start',behavior:'auto'});
+      }catch(err){$('simError').textContent=err.message;$('simError').hidden=false;$('simError').scrollIntoView({block:'nearest'});}
     };
+    document.addEventListener('keydown',e=>{
+      if($('simOverlay').hidden)return;
+      if(e.key==='Escape'){e.preventDefault();closeSim();return;}
+      if(e.key==='Tab'){
+        const items=Array.from($('simOverlay').querySelectorAll('button:not([disabled]),input:not([disabled]),select:not([disabled])')).filter(el=>el.getClientRects().length);
+        if(!items.length)return;const first=items[0],last=items[items.length-1];
+        if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+      }
+    });
 
     window.addEventListener('resize', () => requestFit(true));
     document.addEventListener('fullscreenchange', () => requestFit(true));
 
     document.addEventListener('click', e => {
+      if (e.target.closest('#simOverlay')) return;
       let cell = e.target.closest('[data-tip]');
       if (cell && matchMedia('(hover: none)').matches) {
         let old = document.querySelector('.touch-tip');
