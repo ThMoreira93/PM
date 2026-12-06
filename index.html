@@ -1186,6 +1186,29 @@
     @media(max-width:999px),(orientation:portrait){.plan-grid{grid-template-columns:1fr}.plan-overview-head{flex-wrap:wrap}.plan-pct{font-size:26px}}
     @media(max-width:650px){#app .defect-table{min-width:500px}.plan-service{padding:6px}.plan-type{font-size:10px}.plan-qty{font-size:10px}}
 
+  
+    /* Multi-selection filters */
+    body.tv #filterPanel {display:block;}
+    #app #filterPanel summary {padding:6px 9px;gap:6px;min-height:30px;}
+    #filterPanel summary .icon {width:18px;height:18px;}
+    #filterPanel .filter-badge {min-width:19px;text-align:center;font-size:11px;}
+    #filterPanel .filterbox {max-height:560px;overflow-y:auto;overscroll-behavior:contain;width:780px;}
+    #filterPanel .filters {align-items:start;}
+    #filterPanel .multi-field {min-width:0;margin:0;padding:6px 8px 8px;border:1px solid var(--line);border-radius:8px;background:var(--paper-subtle);}
+    #filterPanel .multi-field legend {padding:0 4px;color:var(--green-dark);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.25px;}
+    #filterPanel .multi-options {display:flex;flex-direction:column;gap:3px;max-height:128px;overflow:auto;}
+    #filterPanel .multi-options label {display:flex;align-items:center;gap:7px;min-height:23px;padding:2px 3px;font-size:12px;font-weight:600;text-transform:none;letter-spacing:0;color:var(--ink);cursor:pointer;overflow-wrap:anywhere;}
+    #filterPanel .multi-options label:hover {background:var(--green-bg);border-radius:4px;}
+    #filterPanel .multi-options input[type=checkbox] {width:15px;height:15px;margin:0;flex:none;accent-color:var(--green);padding:0;}
+    #filterPanel .multi-options label.all-option {border-bottom:1px solid var(--line);font-weight:800;}
+    #filterPanel .multi-search {width:100%;padding:5px 7px;margin-bottom:5px;font-size:12px;background:white;}
+    #filterPanel .filter-help {margin-top:8px;color:var(--mut);font-size:11px;}
+    #filterPanel .filter-actions {display:flex;justify-content:flex-end;gap:8px;position:sticky;bottom:-14px;background:white;padding:9px 0 3px;margin-top:4px;border-top:1px solid var(--line);}
+    @media(min-width:1000px) and (orientation:landscape){#app #backlog{grid-template-columns:repeat(var(--visible-types,3),minmax(0,1fr));}}
+    #app .plan-grid {grid-template-columns:repeat(var(--visible-plans,3),minmax(0,1fr));}
+    @media(max-width:999px),(orientation:portrait){#filterPanel {position:static;}#filterPanel .filterbox {position:absolute;right:0;top:100%;width:min(94vw,780px);max-height:65vh;margin-top:6px;}#app .plan-grid{grid-template-columns:1fr;}}
+    @media(max-width:650px){#filterPanel .filters{grid-template-columns:repeat(2,minmax(0,1fr));}#filterPanel .filterbox{padding:10px;width:min(94vw,780px);}#filterPanel .multi-options{max-height:132px;}#filterPanel .multi-options label{min-height:30px;}}
+
   </style>
 </head>
 <body>
@@ -1233,15 +1256,14 @@
       <div id="cloudMsg" class="status">Carregando painel…</div>
       <span class="chip" id="period"></span>
       <details id="filterPanel">
-        <summary>
+        <summary aria-label="Abrir filtros de acompanhamento" title="Filtros de acompanhamento">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/>
             <line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/>
             <line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/>
             <line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>
           </svg>
-          <span>Filtros de acompanhamento</span>
-          <span id="filterCount" class="filter-badge" hidden></span>
+          <span id="filterCount" class="filter-badge" aria-label="0 filtros ativos">0</span>
         </summary>
         <div class="filterbox">
           <div class="filterbox-head">
@@ -1252,14 +1274,16 @@
             <label>Competência<input type="month" id="month"></label>
             <label>De<input type="date" id="start"></label>
             <label>Até<input type="date" id="end"></label>
-            <label>UTD<select id="utd"></select></label>
-            <label>Responsabilidade<select id="team"></select></label>
-            <label>Plano<select id="plan"></select></label>
-            <label>Origem<select id="origin"></select></label>
-            <label>Defeito<select id="type"></select></label>
-            <label>Alimentador<select id="feeder"></select></label>
+            <fieldset class="multi-field" id="utd"><legend>UTD</legend><div class="multi-options"></div></fieldset>
+            <fieldset class="multi-field" id="team"><legend>Responsabilidade</legend><div class="multi-options"></div></fieldset>
+            <fieldset class="multi-field" id="plan"><legend>Plano</legend><div class="multi-options"></div></fieldset>
+            <fieldset class="multi-field" id="origin"><legend>Origem</legend><div class="multi-options"></div></fieldset>
+            <fieldset class="multi-field" id="type"><legend>Defeito</legend><div class="multi-options"></div></fieldset>
+            <fieldset class="multi-field" id="feeder"><legend>Alimentador</legend><div class="multi-options"></div></fieldset>
           </div>
+          <p class="filter-help">Marque uma ou mais opções por categoria. Os quadros de carteira e backlog continuam separados. A contagem indica categorias de filtro ativas.</p>
           <div id="filterMsg" hidden style="margin-top: 8px;"></div>
+          <div class="filter-actions"><button type="button" id="cancelFilters">Cancelar</button><button type="button" id="applyFilters" class="primary">Aplicar filtros</button></div>
         </div>
       </details>
     </div>
@@ -1469,10 +1493,27 @@
         el.hidden = !s;
       }
     }
-    function options(id, arr, first) {
-      $(id).innerHTML = (first ? '<option value="Todos">' + esc(first) + '</option>' : '') +
-        arr.map(v => '<option value="' + esc(v) + '">' + esc(v) + '</option>').join('');
+    const MULTI_KEYS=['utd','team','plan','origin','type','feeder'];
+    const DATE_KEYS=['month','start','end'];
+    const picks=v=>v==='Todos'||v==null?null:Array.isArray(v)?v:[v];
+    const matches=(v,choice)=>{const p=picks(choice);return !p||p.includes(v);};
+    const matchesPlan=(plans,choice)=>{const p=picks(choice);return !p||p.some(v=>plans.includes(v));};
+    const typeList=f=>picks(f.type)||TYPES;
+    const describe=(v,all)=>picks(v)?.join(', ')||all;
+    function choicesFor(k){return ({utd:UTDS,team:['Próprio','EPS','Potencial próprio','Potencial próprio: não','Não definido'],plan:PLANS,origin:['Carteira','Backlog'],type:[...TYPES,'Extras','Check Elo','Outros defeitos'],feeder:[...new Set(rows.map(r=>r.feeder).filter(Boolean))].sort()})[k];}
+    function options(id, arr, selected) {
+      const field=$(id), list=field.querySelector('.multi-options');
+      const p=picks(selected), all=!p;
+      list.innerHTML='<label class="all-option"><input type="checkbox" data-all="1" '+(all?'checked':'')+'>Todas as opções</label>'+arr.map(v=>'<label data-choice="1"><input type="checkbox" value="'+esc(v)+'" '+(all||p.includes(v)?'checked':'')+'><span>'+esc(v)+'</span></label>').join('');
+      const master=list.querySelector('[data-all]'), inputs=Array.from(list.querySelectorAll('[data-choice] input'));
+      const sync=()=>{const n=inputs.filter(x=>x.checked).length;master.checked=inputs.length===0||n===inputs.length;master.indeterminate=n>0&&n<inputs.length;};
+      master.onchange=()=>{inputs.forEach(x=>x.checked=master.checked);sync();};inputs.forEach(x=>x.onchange=sync);sync();
+      if(id==='feeder'){
+        let search=field.querySelector('.multi-search');if(!search){search=document.createElement('input');search.type='search';search.className='multi-search';search.placeholder='Buscar alimentador';search.setAttribute('aria-label','Buscar alimentador');field.insertBefore(search,list);}
+        search.value='';search.oninput=()=>{const q=norm(search.value);list.querySelectorAll('[data-choice]').forEach(el=>el.hidden=!norm(el.textContent).includes(q));};
+      }
     }
+    function readMulti(k){const el=$(k), inputs=Array.from(el.querySelectorAll('[data-choice] input')), values=inputs.filter(x=>x.checked).map(x=>x.value);return !inputs.length||values.length===inputs.length?'Todos':values.length===1?values[0]:values;}
     function defaultFilters(m = iso().slice(0, 7)) {
       return {
         month: m,
@@ -1489,14 +1530,14 @@
 
     function eligible(r, f) {
       return (r.origin === 'Backlog' || r.month === f.month) &&
-        (f.utd === 'Todos' || r.utd === f.utd) &&
-        (f.team === 'Todos' || r.team === f.team) &&
-        (f.plan === 'Todos' || r.plans.includes(f.plan)) &&
-        (f.type === 'Todos' || r.type === f.type) &&
-        (f.feeder === 'Todos' || r.feeder === f.feeder);
+        matches(r.utd,f.utd) &&
+        matches(r.team,f.team) &&
+        matchesPlan(r.plans,f.plan) &&
+        matches(r.type,f.type) &&
+        matches(r.feeder,f.feeder);
     }
     function selectRows(rs, f, origin = f.origin) {
-      return rs.filter(r => eligible(r, f) && (origin === 'Todos' || r.origin === origin));
+      return rs.filter(r => eligible(r, f) && matches(r.origin,origin));
     }
     function done(r, f) {
       return !!r.executed && r.executed <= f.end;
@@ -1545,72 +1586,42 @@
     }
 
     function filterRead() {
-      let f = {};
-      ['month', 'start', 'end', 'utd', 'team', 'plan', 'origin', 'type', 'feeder'].forEach(k => f[k] = $(k).value);
-      return f;
+      const f={};DATE_KEYS.forEach(k=>f[k]=$(k).value);MULTI_KEYS.forEach(k=>f[k]=readMulti(k));return f;
     }
-
     function filterValid(f) {
-      return /^\d{4}-\d{2}$/.test(f.month) && f.start >= f.month + '-01' && f.end <= endMonth(f.month) && f.start <= f.end && f.end <= iso();
+      return /^\d{4}-\d{2}$/.test(f.month) && f.start && f.end && f.start >= f.month+'-01' && f.end <= endMonth(f.month) && f.start <= f.end && f.end <= iso();
     }
-
     function updateFilterBadge(f) {
-      let active = 0;
-      if (f.utd !== 'Todos') active++;
-      if (f.team !== 'Todos') active++;
-      if (f.plan !== 'Todos') active++;
-      if (f.origin !== 'Carteira') active++;
-      if (f.type !== 'Todos') active++;
-      if (f.feeder !== 'Todos') active++;
-      let badge = $('filterCount');
-      if (badge) {
-        badge.textContent = active;
-        badge.hidden = active === 0;
-      }
+      const base=snapshot?.filters||defaultFilters();
+      let active=MULTI_KEYS.filter(k=>k==='origin'?f[k]!=='Carteira':f[k]!=='Todos').length;
+      if(DATE_KEYS.some(k=>f[k]!==base[k]))active++;
+      const badge=$('filterCount');badge.textContent=active;badge.hidden=false;badge.setAttribute('aria-label',active+' filtros ativos');
+      $('filterPanel').querySelector('summary').setAttribute('aria-label','Filtros de acompanhamento: '+active+' ativos');
     }
-
-    function setFilters(f) {
-      filters = { ...f };
-      options('utd', UTDS, 'Todas as UTDs');
-      options('team', ['Próprio', 'EPS', 'Potencial próprio', 'Potencial próprio: não', 'Não definido'], 'Todas as responsabilidades');
-      options('plan', PLANS, 'Todos os planos');
-      options('origin', ['Carteira', 'Backlog'], 'Carteira + backlog');
-      options('type', [...TYPES, 'Extras', 'Check Elo', 'Outros defeitos'], 'Todos os defeitos');
-      options('feeder', [...new Set(rows.map(r => r.feeder).filter(Boolean))].sort(), 'Todos os alimentadores');
-      for (let k of Object.keys(f)) {
-        if ($(k)) {
-          $(k).value = f[k];
-          if (!$(k).value && ['utd', 'team', 'plan', 'origin', 'type', 'feeder'].includes(k)) $(k).value = 'Todos';
-        }
-      }
-      filters = filterRead();
-      updateFilterBadge(filters);
+    function writeDraft(f) {
+      const v={...defaultFilters(),...f};DATE_KEYS.forEach(k=>$(k).value=v[k]);
+      MULTI_KEYS.forEach(k=>{const arr=choicesFor(k), p=picks(v[k]);const valid=p&&p.filter(x=>arr.includes(x));options(k,arr,valid?.length?valid:'Todos');});
     }
-
+    function setFilters(f) {writeDraft(f);filters=filterRead();updateFilterBadge(filters);}
+    function sizeFilterPanel(){
+      if(!$('filterPanel').open)return;const box=$('filterPanel').querySelector('.filterbox'), app=$('app'), scale=app.getBoundingClientRect().width/Math.max(1,app.offsetWidth)||1;
+      box.style.maxHeight=Math.max(130,Math.min(560,(window.innerHeight-box.getBoundingClientRect().top-12)/scale))+'px';
+    }
     function bindFilters(fn) {
-      ['month', 'start', 'end', 'utd', 'team', 'plan', 'origin', 'type', 'feeder'].forEach(k => $(k).onchange = () => {
-        if (k === 'month') {
-          let f = defaultFilters($('month').value);
-          $('start').value = f.start;
-          $('end').value = f.end;
-        }
-        let f = filterRead();
-        if (!filterValid(f)) {
-          message('filterMsg', 'Período inválido: use datas do mês selecionado, até hoje.', 'bad');
-          return;
-        }
-        message('filterMsg', '');
-        filters = f;
-        updateFilterBadge(filters);
-        fn();
-      });
-
-      $('resetFilters').onclick = () => {
-        let base = snapshot?.filters ? { ...snapshot.filters } : defaultFilters();
-        setFilters(base);
-        message('filterMsg', '');
-        fn();
+      const panel=$('filterPanel');
+      panel.querySelector('summary').addEventListener('click',()=>{if(!panel.open&&filters){writeDraft(filters);message('filterMsg','');}});
+      panel.addEventListener('toggle',()=>{if(panel.open){sizeFilterPanel();}});
+      window.addEventListener('resize',sizeFilterPanel);
+      $('month').onchange=()=>{if(!$('month').value)return;const f=defaultFilters($('month').value);$('start').value=f.start;$('end').value=f.end;};
+      $('resetFilters').onclick=()=>{writeDraft(snapshot?.filters||defaultFilters());message('filterMsg','');};
+      $('cancelFilters').onclick=()=>{panel.open=false;};
+      $('applyFilters').onclick=()=>{
+        const f=filterRead();
+        if(!filterValid(f)){message('filterMsg','Período inválido: use datas do mês selecionado, até hoje.','bad');return;}
+        if(MULTI_KEYS.some(k=>Array.isArray(f[k])&&!f[k].length)){message('filterMsg','Selecione pelo menos uma opção em cada categoria.','bad');return;}
+        message('filterMsg','');filters=f;updateFilterBadge(f);panel.open=false;simDraft=null;$('simView').disabled=true;$('simResults').hidden=true;fn();
       };
+      document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.open){panel.open=false;panel.querySelector('summary').focus();}});
     }
 
     function bar(m) {
@@ -1624,7 +1635,7 @@
     }
 
     function metricCards(rs, f) {
-      let ts = f.type === 'Todos' ? TYPES : [f.type];
+      let ts = typeList(f);
       return ts.map(t => {
         let m = metrics(rs.filter(r => r.type === t), f);
         let iconHtml = TYPE_ICONS[t] ? '<span class="kcard-icon">' + TYPE_ICONS[t] + '</span>' : '';
@@ -1646,8 +1657,8 @@
     }
 
     function planCards(rs, f) {
-      const ts = f.type === 'Todos' ? TYPES : [f.type];
-      return PLANS.map((p,i) => {
+      const ts = typeList(f);
+      return PLANS.map((p,i) => ({p,i})).filter(({p})=>matches(p,f.plan)).map(({p,i}) => {
         const group = rs.filter(r => r.plans.includes(p)), w = worst(group,f);
         const icons = ['<path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/><circle cx="12" cy="12" r="4"/>','<path d="M13 2L3 14h9l-1 8 10-12h-9z"/>','<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 14h10"/>'];
         return '<article class="card plan-hero plan-'+i+'"><div class="section"><h2><span class="plan-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+icons[i]+'</svg></span>'+esc(p)+'</h2><span class="pill '+w.risk+'" title="Menor projeção entre os defeitos">+30d mín. '+perc(w.projection)+'</span></div><div class="plan-services" style="--service-count:'+ts.length+'">'+ts.map(t=>{
@@ -1657,7 +1668,7 @@
       }).join('');
     }
     function defectSummary(rs,f) {
-      const ts=f.type==='Todos'?TYPES:[f.type];
+      const ts=typeList(f);
       return '<div class="tablewrap"><table class="defect-table"><thead><tr><th>Defeito</th><th>Exec. / planej.</th><th>Período</th><th>Acum. / saldo</th><th>+30d / ritmo</th><th>Conclusão</th></tr></thead><tbody>'+ts.map(t=>{
         const m=metrics(rs.filter(r=>r.type===t),f), tip='Planejado: '+qty(m.p,t)+' · '+(scenario?'Projetado: ':'Executado: ')+qty(m.a,t)+' · Saldo: '+qty(m.left,t)+' · Conclusão: '+m.eta;
         return '<tr><td><b class="defect-name">'+(TYPE_ICONS[t]||'')+esc(t)+'</b><small>'+unit(t)+'</small></td><td tabindex="0" data-tip="'+esc(tip)+'" title="'+esc(tip)+'"><b class="defect-exec">'+num(m.a)+'</b><small>/ '+num(m.p)+'</small>'+(scenario?'<small>Real '+num(m.real)+' · +'+num(m.extra)+'</small>':'')+'</td><td><b>'+perc(m.period)+'</b><small>'+num(m.e)+'</small></td><td><b>'+perc(m.acc)+'</b><small>'+num(m.left)+' pend.</small></td><td><span class="pill '+m.risk+'">'+perc(m.projection)+'</span><small>'+num(m.rate)+'/dia</small></td><td><b class="defect-eta">'+esc(m.eta)+'</b></td></tr>';
@@ -1665,7 +1676,7 @@
     }
 
     function compactGroups(groups, rs, f) {
-      let ts = f.type === 'Todos' ? TYPES : [f.type];
+      let ts = typeList(f);
       return '<div class="tablewrap"><table class="overviewcompact"><thead><tr><th>Escopo</th>' +
         ts.map(t => '<th>' + esc(t === TYPES[2] ? 'Faixa (m²)' : t) + '</th>').join('') +
         '<th>+30d<br>mín.</th></tr></thead><tbody>' +
@@ -1687,7 +1698,7 @@
     }
 
     function backlogCards(rs, f) {
-      return TYPES.map(t => {
+      return typeList(f).map(t => {
         let m = metrics(rs.filter(r => r.type === t), f);
         return '<div class="card">' +
           '<div class="klabel">Backlog · ' + esc(t) + '</div>' +
@@ -1771,20 +1782,21 @@
       let br = selectRows(rows, f, 'Backlog');
       let cr = selectRows(rows, f, 'Carteira');
 
-      $('period').textContent = fmt(f.start) + ' a ' + fmt(scenario?scenario.monthEnd:f.end) + ' · ' + f.origin;
+      $('period').textContent = fmt(f.start) + ' a ' + fmt(scenario?scenario.monthEnd:f.end) ;
       $('kpis').innerHTML = defectSummary(rs, f);
 
-      let ug = UTDS.map(u => ({ name: u, test: r => r.utd === u }));
-      let tg = ['Próprio', 'EPS'].map(t => ({ name: t, test: r => r.team === t }));
+      let ug = UTDS.filter(u=>matches(u,f.utd)).map(u => ({ name: u, test: r => r.utd === u }));
+      let tg = ['Próprio', 'EPS'].filter(t=>matches(t,f.team)).map(t => ({ name: t, test: r => r.team === t }));
 
       $('utdCompact').innerHTML = compactGroups(ug, rs, f);
       $('teamCompact').innerHTML = compactGroups(tg, cr, f);
-      $('backlog').innerHTML = backlogCards(br, f);
+      $('backlog').innerHTML = backlogCards(br, f);$('backlog').style.setProperty('--visible-types',typeList(f).length||1);
+      $('planTable').style.setProperty('--visible-plans',PLANS.filter(p=>matches(p,f.plan)).length||1);
       $('planTable').innerHTML = planCards(rs, f);
       $('backlogTable').innerHTML = compactGroups(ug, br, f);
       $('teamTable').innerHTML = compactGroups([
-        ...['Próprio', 'EPS'].map(t => ({ name: 'TOTAL ' + t, test: r => r.team === t })),
-        ...UTDS.flatMap(u => ['Próprio', 'EPS'].map(t => ({ name: u + ' · ' + t, test: r => r.utd === u && r.team === t })))
+        ...['Próprio', 'EPS'].filter(t=>matches(t,f.team)).map(t => ({ name: 'TOTAL ' + t, test: r => r.team === t })),
+        ...UTDS.filter(u=>matches(u,f.utd)).flatMap(u => ['Próprio', 'EPS'].filter(t=>matches(t,f.team)).map(t => ({ name: u + ' · ' + t, test: r => r.utd === u && r.team === t })))
       ], cr, f);
 
       let other = rs.filter(r => !TYPES.includes(r.type));
@@ -2020,7 +2032,7 @@
       const minDate=add(f.end,1);
       $('simStart').min=minDate;$('simStart').max=add(f.end,366);
       if(!$('simStart').value||$('simStart').value<minDate) $('simStart').value=iso()>minDate?iso():minDate;
-      const desc=[f.origin, f.utd==='Todos'?'Setor Sul':f.utd, f.plan==='Todos'?'Todos os planos':f.plan, f.team==='Todos'?'Todas as equipes':f.team, f.type==='Todos'?'Todos os defeitos':f.type, f.feeder==='Todos'?'Todos os alimentadores':f.feeder].join(' · ');
+      const desc=[describe(f.origin,'Carteira + backlog'),describe(f.utd,'Setor Sul'),describe(f.plan,'Todos os planos'),describe(f.team,'Todas as equipes'),describe(f.type,'Todos os defeitos'),describe(f.feeder,'Todos os alimentadores')].join(' · ');
       $('simContext').innerHTML='<strong>Saldo real do escopo selecionado · posição em '+esc(fmt(f.end))+'</strong><p>'+esc(desc)+'</p><div class="sim-balances">'+TYPES.map((t,j)=>'<div><small>'+esc(t)+'</small><b>'+qty(sc.stats[j].left,t)+'</b></div>').join('')+'</div>'+(!sc.rs.length?'<p>Sem registros no recorte. Aguarde uma publicação ou ajuste os filtros do painel.</p>':'');
       $('simRun').disabled=!sc.rs.length||!sc.stats.some(m=>m.p>0);
       chooseSimScope(selectedSimScope);
