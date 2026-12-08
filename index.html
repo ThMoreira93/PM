@@ -1209,10 +1209,136 @@
     @media(max-width:999px),(orientation:portrait){#filterPanel {position:static;}#filterPanel .filterbox {position:absolute;right:0;top:100%;width:min(94vw,780px);max-height:65vh;margin-top:6px;}#app .plan-grid{grid-template-columns:1fr;}}
     @media(max-width:650px){#filterPanel .filters{grid-template-columns:repeat(2,minmax(0,1fr));}#filterPanel .filterbox{padding:10px;width:min(94vw,780px);}#filterPanel .multi-options{max-height:132px;}#filterPanel .multi-options label{min-height:30px;}}
 
+
+    /* Visão gerencial de abertura: comparação mensal por UTD e plano. */
+    #viewToggle {background:#e7f2ed;border-color:#acd2c4;color:#075842;font-weight:800;white-space:nowrap;}
+    #viewToggle .icon{width:18px;height:18px;}
+    #app.manager-view .manager-section{display:flex;flex-direction:column;gap:10px;min-height:0;}
+    .mgr-heading{display:flex;justify-content:space-between;align-items:end;gap:10px;padding:4px 3px;flex-wrap:wrap;}
+    #app .mgr-heading h2{font-size:24px;letter-spacing:-.65px;font-weight:900;}
+    .mgr-heading p{font-size:13px;color:var(--mut);margin-top:2px;}
+    .mgr-date{font-weight:800;color:#075842;background:#e2f5ee;border:1px solid #b7e4d3;border-radius:8px;padding:6px 11px;font-size:13px;}
+    .mgr-grid{display:grid;grid-template-columns:repeat(var(--mgr-cols,4),minmax(0,1fr));gap:10px;flex:1;min-height:0;align-items:stretch;}
+    #app .mgr-card{padding:0;overflow:hidden;display:flex;flex-direction:column;min-width:0;border:1px solid #c8ddd4;border-radius:12px;background:white;}
+    .mgr-cardhead{background:#e7f2ed;border-bottom:1px solid #c8ddd4;padding:11px 12px;display:flex;align-items:center;gap:9px;}
+    .mgr-cardhead .mgr-symbol{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;background:#fff;color:#08795b;flex:none;}
+    .mgr-symbol .icon{width:21px;height:21px;}
+    #app .mgr-cardhead h3{font-size:23px;line-height:1.1;letter-spacing:-.5px;font-weight:850;}
+    .mgr-cardhead small{font-size:11px;letter-spacing:.55px;text-transform:uppercase;font-weight:700;}
+    .mgr-card.mgr-total{border:2px solid #0b7457;}
+    .mgr-total .mgr-cardhead{background:#075842;color:white;border:0;}
+    .mgr-total .mgr-cardhead small{color:#c7e9db;}
+    .mgr-table{width:100%;table-layout:fixed;border-collapse:collapse;flex:1;height:auto;}
+    .mgr-table col:nth-child(1){width:23%;}.mgr-table col:nth-child(2){width:20%;}.mgr-table col:nth-child(3){width:20%;}.mgr-table col:nth-child(4){width:17%;}.mgr-table col:nth-child(5){width:20%;}
+    .mgr-table th,.mgr-table td{padding:4px 5px;border-bottom:1px solid #e5eeea;vertical-align:middle;text-align:right;}
+    .mgr-table th:first-child,.mgr-table td:first-child{text-align:left;padding-left:9px;}
+    .mgr-table thead th{background:#f5f8f6;font-size:11.5px;font-weight:800;line-height:1.15;letter-spacing:0;text-transform:none;}
+    .mgr-table thead th:last-child{color:#9a5800;background:#fff5e3;}
+    .mgr-table tbody tr.mgr-group th{padding:5px 9px;text-align:left;font-size:14px;line-height:1.2;letter-spacing:.1px;text-transform:none;font-weight:850;border-top:1px solid #d4e4dd;border-bottom:1px solid #d4e4dd;background:#e2f5ee;color:#075842;}
+    .mgr-table tbody tr.mgr-group.plan-1 th{background:#e3f4f8;color:#0e6680;}
+    .mgr-table tbody tr.mgr-group.plan-2 th{background:#eef1f6;color:#526174;}
+    .mgr-table tbody tr.mgr-group.mgr-all th{background:#d8ebe3;color:#075842;}
+    .mgr-table td{font-size:16px;font-weight:800;line-height:1.12;letter-spacing:-.5px;overflow-wrap:anywhere;}
+    .mgr-table td.mgr-service{font-size:12px;font-weight:750;line-height:1.16;letter-spacing:-.2px;color:#37544c;}
+    .mgr-service small{display:inline;font-size:10px;color:#627a70;font-weight:600;margin-left:3px;}
+    .mgr-table td.mgr-done{color:#077457;}
+    .mgr-table td.mgr-back{color:#945500;background:#fffaf0;}
+    .mgr-table td.mgr-zero{color:#84968e;font-weight:600;}
+    .mgr-table td.mgr-percent{font-size:14px;letter-spacing:-.6px;white-space:nowrap;}
+    .mgr-pctbar{height:4px;background:#e2ebe6;overflow:hidden;border-radius:4px;margin-top:4px;}
+    .mgr-pctbar span{display:block;background:#08795b;height:100%;border-radius:4px;}
+    .mgr-table tbody.mgr-all-body td{background:#f0f6f3;border-bottom-color:#d6e6dd;}
+    .mgr-table tbody.mgr-all-body td.mgr-back{background:#fff2d9;}
+    .mgr-notes{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;color:#476259;font-size:12px;line-height:1.35;padding:8px 10px;background:#fff;border:1px solid #d8e5e0;border-radius:8px;}
+    .mgr-notes span{flex:1 1 300px;}.mgr-notes b{color:#17352f;}
+    .mgr-notes .mgr-back-note{color:#945500;}
+    .mgr-empty{padding:10px 12px;background:#fff5dc;color:#815400;border:1px solid #ead6a6;border-radius:8px;font-size:13px;font-weight:650;}
+    .scenario-mode .mgr-table td.mgr-done,.scenario-mode .mgr-table td.mgr-back,.scenario-mode .mgr-table td.mgr-percent{color:#1769aa;}
+    .scenario-mode .mgr-pctbar span{background:#2682c3;}
+    .scenario-mode .mgr-date{color:#145b99;background:#e6f1ff;border-color:#a8c6eb;}
+    @media(min-width:1000px) and (orientation:landscape){
+      body.fit-screen #app.manager-view{width:var(--mgr-width,1600px);height:var(--mgr-height,900px);grid-template-rows:auto auto auto minmax(0,1fr) auto;align-content:stretch;padding:10px;gap:8px;}
+      body.fit-screen #app.manager-view:not(.has-scenario){grid-template-rows:auto auto minmax(0,1fr) auto;}
+      body.fit-screen #app.manager-view .mgr-grid{flex:1;}
+    }
+    @media(max-width:999px),(orientation:portrait){.mgr-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.mgr-table td{padding:7px 5px;}.mgr-table tbody tr.mgr-group th{padding:8px 9px;}.mgr-cardhead{padding:13px;}}
+    @media(min-width:1000px) and (max-aspect-ratio: 142/100){body:not(.fit-screen) #app.manager-view .mgr-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+    @media(max-width:650px){.mgr-grid{grid-template-columns:1fr;}.mgr-table td{font-size:16px;}.mgr-table td.mgr-percent{font-size:15px;}#app .mgr-heading h2{font-size:21px;}.mgr-notes{gap:6px;}.mgr-notes span{flex-basis:100%;}.mgr-heading p{font-size:12px;}.mgr-cardhead h3{font-size:22px;}}
+
+
+    /* V4.3 — leitura executiva em telas grandes */
+    #app.manager-view .manager-section{gap:12px;}
+    .mgr-heading{padding:3px 4px 4px;align-items:center;}
+    #app .mgr-heading h2{font-size:27px;color:#143c34;}
+    .mgr-heading p{font-size:14px;}
+    .mgr-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+    #mgrDefects{position:relative;z-index:80;}
+    #mgrDefects summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:7px;border:1px solid #a9c9bd;border-radius:9px;background:white;color:#075842;font-weight:800;white-space:nowrap;}
+    #mgrDefects summary::-webkit-details-marker{display:none;}
+    #mgrDefects summary .icon{width:18px;height:18px;}
+    #mgrDefects[open] summary{background:#e2f5ee;}
+    .mgr-defect-menu{position:absolute;right:0;top:calc(100% + 7px);width:235px;padding:12px;background:#fff;border:1px solid #c4dcd2;border-radius:12px;box-shadow:var(--shadow-md);display:grid;gap:8px;}
+    .mgr-defect-menu label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:650;padding:7px;background:#f3f8f6;border-radius:6px;cursor:pointer;}
+    .mgr-defect-menu input{accent-color:#077457;width:17px;height:17px;margin:0;}
+    .mgr-defect-menu input:disabled{opacity:.45;}
+    .mgr-defect-menu small{font-size:11px;}
+    .mgr-grid{gap:12px;}
+    #app .mgr-card{border-radius:14px;box-shadow:0 3px 12px #143c3410;}
+    .mgr-cardhead{padding:15px 13px;background:#e8f3ee;border-bottom:1px solid #c8ddd4;}
+    #app .mgr-cardhead h3{font-size:26px;}
+    .mgr-cardhead small{font-size:11px;}
+    .mgr-table col:nth-child(1){width:22%;}.mgr-table col:nth-child(2){width:18%;}.mgr-table col:nth-child(3){width:18%;}.mgr-table col:nth-child(4){width:24%;}.mgr-table col:nth-child(5){width:18%;}
+    .mgr-table th,.mgr-table td{padding:5px 5px;}
+    .mgr-table thead th{font-size:12px;padding-top:9px;padding-bottom:9px;}
+    .mgr-table thead th:nth-child(4){background:#e0eee8;color:#075842;}
+    .mgr-table tbody tr.mgr-group th{padding:7px 9px;font-size:15px;border-top:1px solid #d4e4dd;border-left:4px solid var(--plan-color,#08795b);}
+    .mgr-table td{font-size:18px;letter-spacing:-.6px;}
+    .mgr-table td.mgr-service{font-size:13px;}
+    .mgr-service small{display:block;margin-left:0;font-size:10px;}
+    .mgr-table td.mgr-percent{font-size:21px;font-weight:850;letter-spacing:-.8px;background:#f4f8f6;}
+    .mgr-table td.mgr-percent.green{color:#07694e;background:#e5f5ed;}
+    .mgr-table td.mgr-percent.yellow{color:#965e00;background:#fff5df;}
+    .mgr-table td.mgr-percent.red{color:#ac3038;background:#fff1f1;}
+    .mgr-table td.mgr-percent.none{color:#788a83;}
+    .mgr-pctbar{height:5px;margin-top:3px;background:#dfe8e3;}
+    .mgr-percent.green .mgr-pctbar span{background:#07815d;}.mgr-percent.yellow .mgr-pctbar span{background:#d59a22;}.mgr-percent.red .mgr-pctbar span{background:#c3454d;}
+    .mgr-table tbody.mgr-all-body td{font-weight:850;}
+    .mgr-table tbody.mgr-all-body tr.mgr-group th{background:#075842;color:white;}
+    .mgr-notes{font-size:12px;gap:8px;padding:8px 10px;}
+    .mgr-notes span{flex:1 1 270px;}
+    .mgr-legend{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;color:#49635a;align-items:center;}
+    .mgr-legend b{font-weight:800;}
+    .scenario-mode .mgr-table td.mgr-percent{color:#1769aa!important;background:#e6f1ff!important;}
+    .scenario-mode .mgr-percent .mgr-pctbar span{background:#2682c3!important;}
+    .mgr-grid[data-types="1"] .mgr-table td{font-size:23px;}.mgr-grid[data-types="1"] .mgr-table td.mgr-percent{font-size:28px;}.mgr-grid[data-types="1"] .mgr-table td.mgr-service{font-size:15px;}
+    @media(max-width:999px),(orientation:portrait){.mgr-grid{gap:10px;} .mgr-heading{align-items:flex-start;} .mgr-table td{font-size:17px;} .mgr-table td.mgr-percent{font-size:19px;} }
+    @media(max-width:650px){#app .mgr-heading h2{font-size:21px;} .mgr-controls{width:100%;justify-content:space-between;} .mgr-defect-menu{right:auto;left:0;} .mgr-table td{font-size:16px;} .mgr-table td.mgr-percent{font-size:19px;} .mgr-table td.mgr-service{font-size:12px;} .mgr-grid[data-types="1"] .mgr-table td{font-size:18px;}.mgr-grid[data-types="1"] .mgr-table td.mgr-percent{font-size:24px;} }
+
+
+    /* V4.4 — resumo por plano, sem exclusão de defeitos. */
+    #app #mgrDetailToggle{background:#fff;border-color:#a9c9bd;color:#075842;font-weight:800;padding:9px 13px;white-space:nowrap;}
+    #mgrDetailToggle .icon{width:18px;height:18px;}
+    #mgrDetailToggle[aria-pressed="true"]{background:#e2f5ee;}
+    .mgr-sum-body{display:flex;flex-direction:column;flex:1;min-height:0;}
+    .mgr-sum-plan{--plan-color:#08795b;--plan-bg:#e2f5ee;display:flex;flex-direction:column;justify-content:center;flex:1;padding:8px 12px;border-bottom:1px solid #dbe8e1;gap:5px;min-width:0;}
+    .mgr-sum-plan.plan-1{--plan-color:#0e7490;--plan-bg:#e3f4f8;}.mgr-sum-plan.plan-2{--plan-color:#59657a;--plan-bg:#eef1f6;}
+    .mgr-sum-plan.mgr-all{--plan-color:#075842;--plan-bg:#d8ebe3;background:#f0f7f3;border-bottom:0;}
+    .mgr-sum-title{display:flex;align-items:center;justify-content:space-between;gap:4px;border-left:4px solid var(--plan-color);background:var(--plan-bg);padding:6px 8px;border-radius:5px;}
+    .mgr-sum-title h4{font-size:16px;color:var(--plan-color);margin:0;line-height:1.1;}
+    .mgr-sum-real{font-size:11px;font-weight:700;white-space:nowrap;color:#49635a;}
+    .mgr-sum-proj{display:grid;grid-template-columns:1fr auto;align-items:center;gap:1px 6px;}
+    .mgr-sum-proj>span{font-size:12px;font-weight:700;color:#526d62;}.mgr-sum-proj strong{font-size:32px;letter-spacing:-1px;line-height:1.02;}
+    .mgr-sum-proj .mgr-pctbar{grid-column:1/-1;margin:2px 0;height:5px;}.mgr-sum-proj.green .mgr-pctbar span{background:#08795b;}.mgr-sum-proj.yellow .mgr-pctbar span{background:#d59a22;}.mgr-sum-proj.red .mgr-pctbar span{background:#c3454d;}
+    .mgr-sum-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;}
+    .mgr-sum-stat{background:#f4f8f6;border-radius:6px;padding:5px 5px;min-width:0;}.mgr-sum-stat>small{font-size:10.5px;display:block;line-height:1.15;font-weight:700;white-space:normal;}.mgr-sum-stat b{display:flex;flex-direction:column;gap:2px;margin-top:3px;font-size:17px;letter-spacing:-.5px;line-height:1.15;overflow-wrap:anywhere;}.mgr-sum-stat b small{font-size:10px;font-weight:600;white-space:nowrap;}.mgr-sum-done{color:#077457;background:#eaf5ef;}.mgr-sum-back{color:#945500;background:#fff4df;}
+    .mgr-all .mgr-sum-title{background:#075842;}.mgr-all .mgr-sum-title h4,.mgr-all .mgr-sum-real{color:#fff;}
+    .scenario-mode .mgr-sum-proj strong{color:#1769aa;}.scenario-mode .mgr-sum-proj .mgr-pctbar span{background:#2682c3;}
+    @media(max-width:650px){.mgr-sum-plan{padding:10px;}.mgr-sum-proj strong{font-size:29px;}.mgr-sum-title h4{font-size:16px;}.mgr-sum-stat b{font-size:17px;}}
+
   </style>
 </head>
 <body>
-  <main class="shell" id="app">
+  <main class="shell manager-view" id="app">
     <header>
       <div class="brand">
         <div class="mark" aria-hidden="true">
@@ -1237,6 +1363,7 @@
           <span class="pulse"></span>
           <span id="clock" class="strong">--:--</span>
         </span>
+        <button type="button" id="viewToggle" aria-label="Abrir visão detalhada" title="Alternar entre visão gerencial e detalhada" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Visão detalhada</span></button>
         <button id="tv" class="primary">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
@@ -1289,7 +1416,13 @@
     </div>
 
     <div class="scenario-banner" id="scenarioBanner" hidden><strong>SIMULAÇÃO · FECHAMENTO DO MÊS</strong><span id="scenarioDescription"></span><button type="button" id="scenarioEdit">Editar cenário</button><button type="button" id="scenarioExit">Voltar aos dados reais</button></div>
-    <section id="overview" class="view">
+    <section id="manager" class="manager-section" aria-labelledby="managerHeading">
+      <div class="mgr-heading"><div><h2 id="managerHeading">Visão gerencial · desempenho por UTD</h2><p>Carteira mensal e produção fora da carteira, por plano de manutenção</p></div><div class="mgr-controls"><button type="button" id="mgrDetailToggle" aria-pressed="false" title="Alternar entre resumo por plano e detalhamento por defeito"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 15h10M12 7v4M12 13v4"/></svg><span>Exibir detalhes</span></button><div id="mgrDate" class="mgr-date"></div></div></div>
+      <div class="mgr-empty" id="mgrEmpty" hidden></div>
+      <div class="mgr-grid" id="mgrGrid"></div>
+      <div class="mgr-notes"><span><b>Projeção mensal:</b> executado no mês ÷ dias corridos até a posição × 30 ÷ carteirado. Limitada a 100%; no fechamento real, usa o realizado.</span><span id="mgrAggregationNote"><b>Resumo:</b> média simples das projeções dos tipos com meta; unidades e m² separados.</span><span class="mgr-back-note"><b>Backlog:</b> executado no mês fora da carteira, por plano. Não compõe a meta.</span><span><b>Totais:</b> sem dupla contagem de planos. <span class="mgr-legend"><b class="green">● 100%</b><b class="yellow">● 80–99,9%</b><b class="red">● abaixo de 80%</b></span></span></div>
+    </section>
+    <section id="overview" class="view" hidden>
       <div class="plan-overview-head"><h2>Desempenho por plano</h2><small>OS podem integrar dois planos · não somar os cartões</small></div>
       <div id="planTable" class="plan-grid"></div>
       <div class="backstrip">
@@ -1301,7 +1434,7 @@
       </div>
     </section>
 
-    <div class="dashboard-grid">
+    <div class="dashboard-grid" id="detailGrid" hidden>
       <section class="analysis-grid">
         <article class="card matrix defect-summary">
           <div class="section">
@@ -1774,6 +1907,98 @@
 
     let tv = false, leaf = {}, layers = {}, fitFrame = 0;
 
+
+    let viewMode = 'manager';
+    const mgrLabels = {'ILHEUS':'Ilhéus','ITABUNA':'Itabuna','IPIAU':'Ipiaú'};
+    const mgrTypeLabels = {'Estrutural':'Estrut.','Poda':'Poda','Limpeza de faixa':'Faixa','Extras':'Extras','Check Elo':'Check Elo','Outros defeitos':'Outros'};
+    const mgrIcon = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 16v-4m5 4V8m5 8V6"/></svg>';
+    // Recolhimento exclusivamente visual: nunca modifica os filtros nem os dados.
+    let mgrExpanded=false;
+    function managerTypes(f){return typeList(f);}
+    function renderMgrTypeControls(){
+      const btn=$('mgrDetailToggle');
+      btn.querySelector('span').textContent=mgrExpanded?'Ocultar detalhes':'Exibir detalhes';
+      btn.setAttribute('aria-pressed',String(mgrExpanded));
+      $('manager').classList.toggle('mgr-summary-mode',!mgrExpanded);
+    }
+    $('mgrDetailToggle').onclick=()=>{mgrExpanded=!mgrExpanded;if(filters)render();};
+    function managerStats(cr,br,t,f){
+      const c=cr.filter(r=>r.type===t), b=br.filter(r=>r.type===t);
+      const mf={...f,start:f.month+'-01'}, m=realMetrics(c,mf);
+      const real=m.e, extra=scenario?c.reduce((a,r)=>a+(scenario.monthMap.get(r)||0),0):0;
+      const executed=Math.min(m.p,real+extra);
+      const elapsed=nDays(mf.start,f.end), closed=f.end>=endMonth(f.month);
+      const projected=closed||scenario?executed:Math.max(executed,real*30/elapsed);
+      const percent=m.p?Math.min(100,projected/m.p*100):null;
+      const backlogReal=b.filter(r=>done(r,f)&&r.executed>=mf.start).reduce((a,r)=>a+r.qty,0);
+      const backlogExtra=scenario?b.reduce((a,r)=>a+(scenario.monthMap.get(r)||0),0):0;
+      return {planned:m.p,executed,percent,actualPercent:m.p?real/m.p*100:null,elapsed,closed,backlog:backlogReal+backlogExtra,real,extra,backlogReal,backlogExtra};
+    }
+    function managerAggregate(c,b,ts,f){
+      const values=ts.map(t=>({type:t,...managerStats(c,b,t,f)}));
+      const active=values.filter(v=>v.planned>0);
+      const mean=key=>active.length?active.reduce((sum,v)=>sum+v[key],0)/active.length:null;
+      const byUnit=key=>({units:values.filter(v=>v.type!==TYPES[2]).reduce((sum,v)=>sum+v[key],0),area:values.filter(v=>v.type===TYPES[2]).reduce((sum,v)=>sum+v[key],0)});
+      return {planned:byUnit('planned'),executed:byUnit('executed'),backlog:byUnit('backlog'),percent:mean('percent'),actualPercent:mean('actualPercent'),active:active.length};
+    }
+    function managerSummaryCard(c,b,section,ts,f){
+      const v=managerAggregate(c,b,ts,f), risk=v.percent==null?'none':v.percent>=99.999999?'green':v.percent>=80?'yellow':'red';
+      const hasUnits=ts.some(t=>t!==TYPES[2]),hasArea=ts.includes(TYPES[2]);
+      const amounts=x=>(hasUnits?'<span>'+num(x.units)+' <small>un.</small></span>':'')+(hasArea?'<span>'+num(x.area)+' <small>m²</small></span>':'');
+      const stat=(label,x,cls='')=>'<div class="mgr-sum-stat '+cls+'"><small>'+label+'</small><b>'+amounts(x)+'</b></div>';
+      return '<section class="mgr-sum-plan '+section.cls+'"><div class="mgr-sum-title"><h4>'+esc(section.label)+'</h4><span class="mgr-sum-real" title="Média do percentual realizado dos tipos com meta">Real: '+perc(v.actualPercent)+'</span></div><div class="mgr-sum-proj '+risk+'" title="Média simples das projeções dos tipos com meta; '+v.active+' categoria(s)"><span>'+ (scenario?'Fechamento simulado':'Projeção 30d')+'</span><strong>'+perc(v.percent)+'</strong><div class="mgr-pctbar"><span style="width:'+Math.max(0,Math.min(100,v.percent||0))+'%"></span></div></div><div class="mgr-sum-stats">'+stat('Carteirado',v.planned)+stat(scenario?'Exec. proj.':'Exec. mês',v.executed,'mgr-sum-done')+stat(scenario?'Backlog proj.':'Backlog exec.',v.backlog,'mgr-sum-back')+'</div></section>';
+    }
+    function renderManager(f){
+      // Origem é intencionalmente separada: a gestão compara carteira e backlog lado a lado.
+      const cr=selectRows(rows,f,'Carteira'),br=selectRows(rows,f,'Backlog');
+      renderMgrTypeControls(f);
+      const ts=managerTypes(f), plans=PLANS.filter(p=>matches(p,f.plan));
+      $('mgrGrid').dataset.types=ts.length;
+      $('mgrGrid').dataset.expanded=String(mgrExpanded);
+      $('mgrAggregationNote').hidden=mgrExpanded;
+      const groups=UTDS.filter(u=>matches(u,f.utd)).map(u=>({label:mgrLabels[u]||u,test:r=>r.utd===u,total:false}));
+      groups.push({label:'Total setor',test:()=>true,total:true});
+      const noScope=cr.length===0&&br.length===0;
+      $('mgrEmpty').hidden=!noScope;
+      $('mgrEmpty').textContent='Sem registros no recorte atual. Aguarde uma publicação ou ajuste os filtros.';
+      $('mgrDate').textContent=(scenario?'Fechamento projetado: ':'Posição: ')+fmt(scenario?scenario.monthEnd:f.end);
+      $('mgrGrid').style.setProperty('--mgr-cols',groups.length);
+      $('mgrGrid').innerHTML=groups.map(g=>{
+        const gc=cr.filter(g.test),gb=br.filter(g.test);
+        const sections=[...plans.map(p=>({p,label:p==='Verão 1'?'Plano Verão 1':p,cls:'plan-'+PLANS.indexOf(p),test:r=>r.plans.includes(p)})),{label:'Total '+(g.total?'do setor':'da UTD'),cls:'mgr-all',test:()=>true}];
+        if(!mgrExpanded){
+          return '<article class="card mgr-card'+(g.total?' mgr-total':'')+'"><div class="mgr-cardhead"><span class="mgr-symbol">'+mgrIcon+'</span><div><small>'+(g.total?'Consolidado do recorte':'Unidade territorial')+'</small><h3>'+esc(g.label)+'</h3></div></div><div class="mgr-sum-body">'+sections.map(section=>managerSummaryCard(gc.filter(section.test),gb.filter(section.test),section,ts,f)).join('')+'</div></article>';
+        }
+        const cell=(n,cl='',tip='')=>'<td class="'+cl+(n===0?' mgr-zero':'')+'"'+(tip?' title="'+esc(tip)+'"':'')+'>'+num(n)+'</td>';
+        return '<article class="card mgr-card'+(g.total?' mgr-total':'')+'"><div class="mgr-cardhead"><span class="mgr-symbol">'+mgrIcon+'</span><div><small>'+(g.total?'Consolidado do recorte':'Unidade territorial')+'</small><h3>'+esc(g.label)+'</h3></div></div><table class="mgr-table" aria-label="'+esc(g.label)+' · execução por plano"><colgroup><col/><col/><col/><col/><col/></colgroup><thead><tr><th scope="col">Serviço</th><th scope="col">Carteirado</th><th scope="col">'+(scenario?'Exec. proj.':'Exec. mês')+'</th><th scope="col">'+(scenario?'% cenário':'Projeção 30d')+'</th><th scope="col">'+(scenario?'Backlog proj.':'Backlog exec.')+'</th></tr></thead>'+sections.map(section=>{
+          const c=gc.filter(section.test),b=gb.filter(section.test);
+          return '<tbody class="'+(section.cls==='mgr-all'?'mgr-all-body':'')+'"><tr class="mgr-group '+section.cls+'"><th colspan="5" scope="rowgroup">'+esc(section.label)+'</th></tr>'+ts.map(t=>{
+            const v=managerStats(c,b,t,f), bar=Math.min(100,Math.max(0,v.percent||0)), title=scenario?'Real: '+qty(v.real,t)+' · adicional simulado: '+qty(v.extra,t):'Executado na carteira no mês até '+fmt(f.end), bt=scenario?'Real na competência: '+qty(v.backlogReal,t)+' · adicional simulado: '+qty(v.backlogExtra,t):'Executado fora da carteira na competência até '+fmt(f.end);
+            return '<tr><td class="mgr-service" title="'+esc(t)+'">'+esc(mgrTypeLabels[t]||t)+'<small>'+unit(t)+'</small></td>'+cell(v.planned)+cell(v.executed,'mgr-done',title)+'<td class="mgr-percent '+(v.percent==null?'none':v.percent>=99.999999?'green':v.percent>=80?'yellow':'red')+'" title="'+esc('Real no mês: '+perc(v.actualPercent)+' · '+(scenario?'Cenário de fechamento':v.closed?'Mês encerrado':'Projeção pelo ritmo de '+v.elapsed+' dias corridos'))+'">'+perc(v.percent)+'<div class="mgr-pctbar"><span style="width:'+bar+'%"></span></div></td>'+cell(v.backlog,'mgr-back',bt)+'</tr>';
+          }).join('')+'</tbody>';
+        }).join('')+'</table></article>';
+      }).join('');
+      $('manager').querySelector('.mgr-heading p').textContent=scenario?'Cenário local de fechamento · carteira e produção fora da carteira':'Meta mensal · projeção em 30 dias · execução fora da carteira';
+      $('app').classList.toggle('has-scenario',!!scenario);
+      const selectedOrigin=describe(f.origin,'Carteira + backlog');
+      const extraNote='Carteira e backlog sempre comparados · filtro de origem ('+selectedOrigin+') vale no detalhamento e na simulação. '+(scenario?'Projeção apenas no escopo simulado. ':'')+(!picks(f.type)&&[...cr,...br].some(r=>!TYPES.includes(r.type))?'Outros tipos de defeito: consulte pelo filtro.':'');
+      $('methodNote').textContent=extraNote;
+    }
+    function switchView(mode){
+      viewMode=mode;
+      const manager=mode==='manager';
+      $('app').classList.toggle('manager-view',manager);
+      $('manager').hidden=!manager;
+      $('overview').hidden=manager;
+      $('detailGrid').hidden=manager;
+      $('viewToggle').querySelector('span').textContent=manager?'Visão detalhada':'Visão gerencial';
+      $('viewToggle').setAttribute('aria-label',manager?'Abrir visão detalhada':'Voltar à visão gerencial');
+      $('viewToggle').setAttribute('aria-pressed',String(!manager));
+      $('filterPanel').open=false;
+      if(filters)render();
+    }
+    $('viewToggle').onclick=()=>switchView(viewMode==='manager'?'detail':'manager');
+
     function onApplied(s) { render(); }
 
     function render() {
@@ -1782,7 +2007,8 @@
       let br = selectRows(rows, f, 'Backlog');
       let cr = selectRows(rows, f, 'Carteira');
 
-      $('period').textContent = fmt(f.start) + ' a ' + fmt(scenario?scenario.monthEnd:f.end) ;
+      $('period').textContent = fmt(viewMode==='manager'?f.month+'-01':f.start) + ' a ' + fmt(scenario?scenario.monthEnd:f.end) ;
+      if(viewMode==='detail'){
       $('kpis').innerHTML = defectSummary(rs, f);
 
       let ug = UTDS.filter(u=>matches(u,f.utd)).map(u => ({ name: u, test: r => r.utd === u }));
@@ -1802,12 +2028,14 @@
       let other = rs.filter(r => !TYPES.includes(r.type));
       $('otherNotice').hidden = !other.length;
       $('otherNotice').textContent = other.length + ' registros de outros defeitos no escopo (Extras, Check Elo ou outros). Use o filtro Defeito para visualizar sem misturar unidades.';
+      }else{$('otherNotice').hidden=true;}
 
       let m = snapshot?.meta || {};
       $('source').textContent = (m.demo ? 'DEMONSTRAÇÃO · ' : '') + (m.source || 'Publicação pública') + ' · ' + (m.at ? new Date(m.at).toLocaleString('pt-BR') : 'Ainda não disponível');
       $('methodNote').textContent=scenario?'Cenário local · realizado até a posição da base + capacidade simulada · sem publicação.':'% período = executado no intervalo / escopo · projeção linear em dias corridos.';
       $('scenarioBanner').hidden=!scenario; document.body.classList.toggle('scenario-mode',!!scenario);
       $('scenarioDescription').textContent=scenario?'Base real em '+fmt(f.end)+' · fechamento '+fmt(scenario.monthEnd)+' · pontos de intervenção reais; zonas por projeção +30d.':'';
+      if(viewMode==='manager')renderManager(f);
       if (!$('simOverlay').hidden) refreshSimScope(true);
       requestFit(true);
     }
@@ -1819,12 +2047,26 @@
         return;
       }
       let wide = window.innerWidth >= 1000 && window.innerWidth > window.innerHeight;
+      if(viewMode==='manager' && wide && window.innerWidth/window.innerHeight<1.42)wide=false;
       document.body.classList.toggle('fit-screen', wide);
       if (!wide) {
+        app.style.width = '';app.style.height='';
         app.style.transform = '';
         app.style.left = '';
         app.style.top = '';
         return;
+      }
+      if(viewMode==='manager'){
+        const rowCount=(mgrExpanded?managerTypes(filters||defaultFilters()).length:2)*(PLANS.filter(p=>matches(p,(filters||defaultFilters()).plan)).length+1);
+        let logicalH=Math.max(900,280+rowCount*42+(scenario?42:0));
+        // Fit the actual table content, including long numbers and multiple defect types.
+        for(let pass=0;pass<5;pass++){
+          const logicalW=Math.max(1480,Math.round(logicalH*window.innerWidth/window.innerHeight));
+          app.style.setProperty('--mgr-height',logicalH+'px');app.style.setProperty('--mgr-width',logicalW+'px');
+          const overflow=Math.max(0,...Array.from(app.querySelectorAll('.mgr-card')).map(c=>c.scrollHeight-c.clientHeight));
+          if(overflow<=0)break;
+          logicalH+=overflow+12;
+        }
       }
       let w = app.offsetWidth, h = app.offsetHeight;
       if (!w || !h) return;
@@ -1838,10 +2080,10 @@
       cancelAnimationFrame(fitFrame);
       fitFrame = requestAnimationFrame(() => {
         fitScreen();
-        if (redraw && filters && !$('app').hidden) {
+        if (redraw && filters && !$('app').hidden && viewMode==='detail') {
           drawMaps();
           fitScreen();
-        } else {
+        } else if(viewMode==='detail') {
           Object.values(leaf).forEach(m => m.invalidateSize());
         }
       });
