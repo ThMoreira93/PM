@@ -1335,6 +1335,17 @@
     .scenario-mode .mgr-sum-proj strong{color:#1769aa;}.scenario-mode .mgr-sum-proj .mgr-pctbar span{background:#2682c3;}
     @media(max-width:650px){.mgr-sum-plan{padding:10px;}.mgr-sum-proj strong{font-size:29px;}.mgr-sum-title h4{font-size:16px;}.mgr-sum-stat b{font-size:17px;}}
 
+    /* Período de medição independente da data de publicação. */
+    #app #period{cursor:pointer;flex:none;gap:6px;color:var(--green-dark);background:#fff;border-color:var(--line-strong);font-weight:800;}
+    #period .icon{width:15px;height:15px}.period-mode{font-size:9px;letter-spacing:.35px;padding:2px 5px;border-radius:4px;background:var(--green-bg);color:var(--green-dark);}
+    #period[data-mode="manual"] .period-mode{background:var(--warn-bg);color:var(--warn)}
+    #period[data-mode="scenario"] .period-mode{background:#e6f1ff;color:#145b99}
+    #filterPanel .period-settings{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:10px;margin-bottom:10px;border:1px solid var(--green-border);background:var(--green-bg);border-radius:8px;}
+    #filterPanel .period-settings label{display:flex;align-items:center;gap:7px;flex:1;font-size:12px;font-weight:700;cursor:pointer;}
+    #filterPanel .period-settings input{accent-color:var(--green);width:16px;height:16px;margin:0;flex:none;}
+    #filterPanel .period-settings small{flex:1 1 100%;font-size:11px;line-height:1.3;}
+    #app #periodToday{padding:5px 8px;font-size:11px;background:white;}
+    @media(max-width:650px){#app #period{max-width:100%;white-space:normal;}#periodLabel{white-space:normal;}#filterPanel .period-settings label{flex:1 1 100%;}}
   </style>
 </head>
 <body>
@@ -1381,7 +1392,7 @@
 
     <div class="toolbar">
       <div id="cloudMsg" class="status">Carregando painel…</div>
-      <span class="chip" id="period"></span>
+      <button type="button" class="chip" id="period" title="Alterar período de medição" aria-label="Alterar período de medição" aria-controls="filterPanel" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span id="periodLabel">Período</span><span id="periodMode" class="period-mode">AUTO</span></button>
       <details id="filterPanel">
         <summary aria-label="Abrir filtros de acompanhamento" title="Filtros de acompanhamento">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1397,6 +1408,7 @@
             <strong>Parâmetros de filtragem do painel</strong>
             <button type="button" id="resetFilters" style="padding: 4px 10px; font-size: 11px;">Restaurar padrão</button>
           </div>
+          <div class="period-settings"><label for="autoPeriod"><input id="autoPeriod" type="checkbox" checked> Acompanhar automaticamente do dia 1 até hoje</label><button type="button" id="periodToday">Mês atual até hoje</button><small>Desmarque ou altere as datas para consultar um período manual. A data avança automaticamente no modo AUTO.</small></div>
           <div class="filters">
             <label>Competência<input type="month" id="month"></label>
             <label>De<input type="date" id="start"></label>
@@ -1420,7 +1432,7 @@
       <div class="mgr-heading"><div><h2 id="managerHeading">Visão gerencial · desempenho por UTD</h2><p>Carteira mensal e produção fora da carteira, por plano de manutenção</p></div><div class="mgr-controls"><button type="button" id="mgrDetailToggle" aria-pressed="false" title="Alternar entre resumo por plano e detalhamento por defeito"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 15h10M12 7v4M12 13v4"/></svg><span>Exibir detalhes</span></button><div id="mgrDate" class="mgr-date"></div></div></div>
       <div class="mgr-empty" id="mgrEmpty" hidden></div>
       <div class="mgr-grid" id="mgrGrid"></div>
-      <div class="mgr-notes"><span><b>Projeção mensal:</b> executado no mês ÷ dias corridos até a posição × 30 ÷ carteirado. Limitada a 100%; no fechamento real, usa o realizado.</span><span id="mgrAggregationNote"><b>Resumo:</b> média simples das projeções dos tipos com meta; unidades e m² separados.</span><span class="mgr-back-note"><b>Backlog:</b> executado no mês fora da carteira, por plano. Não compõe a meta.</span><span><b>Totais:</b> sem dupla contagem de planos. <span class="mgr-legend"><b class="green">● 100%</b><b class="yellow">● 80–99,9%</b><b class="red">● abaixo de 80%</b></span></span></div>
+      <div class="mgr-notes"><span><b>Projeção mensal:</b> executado no período ÷ dias corridos do período × 30 ÷ carteirado. Limitada a 100%; no mês completo, usa o realizado.</span><span id="mgrAggregationNote"><b>Resumo:</b> média simples das projeções dos tipos com meta; unidades e m² separados.</span><span class="mgr-back-note"><b>Backlog:</b> executado no período fora da carteira, por plano. Não compõe a meta.</span><span><b>Totais:</b> sem dupla contagem de planos. <span class="mgr-legend"><b class="green">● 100%</b><b class="yellow">● 80–99,9%</b><b class="red">● abaixo de 80%</b></span></span></div>
     </section>
     <section id="overview" class="view" hidden>
       <div class="plan-overview-head"><h2>Desempenho por plano</h2><small>OS podem integrar dois planos · não somar os cartões</small></div>
@@ -1581,9 +1593,18 @@
     const D = 86400000;
     let snapshot = null, rows = [], filters = null, loadGeneration = 0, db = null, unsub = null, retryTimer = null, loadedPublication = null, loadingPublication = null, retryDelay = 5000;
 
+    // O calendário operacional usa o fuso da Bahia, inclusive nas TVs.
+    const operationalZone = 'America/Bahia';
+    const operationalDate = new Intl.DateTimeFormat('en-CA', {timeZone:operationalZone,year:'numeric',month:'2-digit',day:'2-digit'});
+    let followCurrentPeriod = true;
     function iso(d = new Date()) {
-      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      const parts=operationalDate.formatToParts(d), get=k=>parts.find(p=>p.type===k).value;
+      return get('year')+'-'+get('month')+'-'+get('day');
     }
+    function currentPeriod(today=iso()) {return {month:today.slice(0,7),start:today.slice(0,7)+'-01',end:today};}
+    function monthValid(m){return /^\d{4}-(0[1-9]|1[0-2])$/.test(m);}
+    function dateValid(d){return /^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d+'T00:00:00Z'))&&new Date(d+'T00:00:00Z').toISOString().slice(0,10)===d;}
+
     function add(d, n) {
       return new Date(Date.parse(d + 'T00:00:00Z') + n * D).toISOString().slice(0, 10);
     }
@@ -1592,7 +1613,7 @@
     }
     function endMonth(m) {
       let [y, mo] = m.split('-').map(Number);
-      return iso(new Date(y, mo, 0));
+      return new Date(Date.UTC(y, mo, 0)).toISOString().slice(0,10);
     }
     function fmt(d) {
       return d ? d.slice(0, 10).split('-').reverse().join('/') : '—';
@@ -1651,7 +1672,7 @@
       return {
         month: m,
         start: m + '-01',
-        end: Math.min(Date.parse(endMonth(m)), Date.parse(iso())) < Date.parse(m + '-01') ? m + '-01' : (iso() < endMonth(m) ? iso() : endMonth(m)),
+        end: m===iso().slice(0,7)?iso():m<iso().slice(0,7)?endMonth(m):m+'-01',
         utd: 'Todos',
         team: 'Todos',
         plan: 'Todos',
@@ -1722,17 +1743,24 @@
       const f={};DATE_KEYS.forEach(k=>f[k]=$(k).value);MULTI_KEYS.forEach(k=>f[k]=readMulti(k));return f;
     }
     function filterValid(f) {
-      return /^\d{4}-\d{2}$/.test(f.month) && f.start && f.end && f.start >= f.month+'-01' && f.end <= endMonth(f.month) && f.start <= f.end && f.end <= iso();
+      return monthValid(f.month) && dateValid(f.start) && dateValid(f.end) && f.start >= f.month+'-01' && f.end <= endMonth(f.month) && f.start <= f.end && f.end <= iso();
     }
     function updateFilterBadge(f) {
-      const base=snapshot?.filters||defaultFilters();
       let active=MULTI_KEYS.filter(k=>k==='origin'?f[k]!=='Carteira':f[k]!=='Todos').length;
-      if(DATE_KEYS.some(k=>f[k]!==base[k]))active++;
+      if(!followCurrentPeriod)active++;
       const badge=$('filterCount');badge.textContent=active;badge.hidden=false;badge.setAttribute('aria-label',active+' filtros ativos');
       $('filterPanel').querySelector('summary').setAttribute('aria-label','Filtros de acompanhamento: '+active+' ativos');
     }
-    function writeDraft(f) {
-      const v={...defaultFilters(),...f};DATE_KEYS.forEach(k=>$(k).value=v[k]);
+    function updateDateBounds(){
+      const today=iso(), m=$('month').value;
+      $('month').max=today.slice(0,7);
+      if(!monthValid(m))return;
+      const max=m===today.slice(0,7)?today:m<today.slice(0,7)?endMonth(m):today;
+      for(const k of ['start','end']){$(k).min=m+'-01';$(k).max=max;}
+    }
+    function fillDraftPeriod(p){DATE_KEYS.forEach(k=>$(k).value=p[k]);updateDateBounds();}
+    function writeDraft(f,automatic=followCurrentPeriod) {
+      const v={...defaultFilters(),...f};fillDraftPeriod(v);$('autoPeriod').checked=automatic;
       MULTI_KEYS.forEach(k=>{const arr=choicesFor(k), p=picks(v[k]);const valid=p&&p.filter(x=>arr.includes(x));options(k,arr,valid?.length?valid:'Todos');});
     }
     function setFilters(f) {writeDraft(f);filters=filterRead();updateFilterBadge(filters);}
@@ -1745,14 +1773,26 @@
       panel.querySelector('summary').addEventListener('click',()=>{if(!panel.open&&filters){writeDraft(filters);message('filterMsg','');}});
       panel.addEventListener('toggle',()=>{if(panel.open){sizeFilterPanel();}});
       window.addEventListener('resize',sizeFilterPanel);
-      $('month').onchange=()=>{if(!$('month').value)return;const f=defaultFilters($('month').value);$('start').value=f.start;$('end').value=f.end;};
-      $('resetFilters').onclick=()=>{writeDraft(snapshot?.filters||defaultFilters());message('filterMsg','');};
+      $('period').onclick=()=>{
+        if(scenario)return;
+        if(panel.open){panel.open=false;return;}
+        if(filters)writeDraft(filters);
+        message('filterMsg','');panel.open=true;sizeFilterPanel();$('month').focus();
+      };
+      panel.addEventListener('toggle',()=>{$('period').setAttribute('aria-expanded',String(panel.open));});
+      $('month').onchange=()=>{if(!monthValid($('month').value))return;$('autoPeriod').checked=false;fillDraftPeriod(defaultFilters($('month').value));};
+      for(const k of ['start','end'])$(k).onchange=()=>{$('autoPeriod').checked=false;};
+      $('autoPeriod').onchange=()=>{if($('autoPeriod').checked)fillDraftPeriod(currentPeriod());};
+      $('periodToday').onclick=()=>{$('autoPeriod').checked=true;fillDraftPeriod(currentPeriod());message('filterMsg','');};
+      $('resetFilters').onclick=()=>{writeDraft({...snapshot?.filters,...currentPeriod()},true);message('filterMsg','');};
       $('cancelFilters').onclick=()=>{panel.open=false;};
       $('applyFilters').onclick=()=>{
+        const automatic=$('autoPeriod').checked;
+        if(automatic)fillDraftPeriod(currentPeriod());
         const f=filterRead();
         if(!filterValid(f)){message('filterMsg','Período inválido: use datas do mês selecionado, até hoje.','bad');return;}
         if(MULTI_KEYS.some(k=>Array.isArray(f[k])&&!f[k].length)){message('filterMsg','Selecione pelo menos uma opção em cada categoria.','bad');return;}
-        message('filterMsg','');filters=f;updateFilterBadge(f);panel.open=false;simDraft=null;$('simView').disabled=true;$('simResults').hidden=true;fn();
+        message('filterMsg','');followCurrentPeriod=automatic;filters=f;updateFilterBadge(f);panel.open=false;invalidateSim();fn();
       };
       document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.open){panel.open=false;panel.querySelector('summary').focus();}});
     }
@@ -1857,7 +1897,7 @@
           if (!firebase.apps.length) firebase.initializeApp(CONFIG);
           db = firebase.firestore();
         }
-        unsub = db.collection('pmsulTV').doc('atual').onSnapshot(async s => {
+        unsub = db.collection('pmsulTV').doc('atual').onSnapshot({includeMetadataChanges:true}, async s => {
           if (!s.exists) {
             ++loadGeneration; loadingPublication = null;
             message('cloudMsg', loadedPublication ? 'Última publicação mantida · aguardando atualização' : 'Aguardando a primeira publicação pelo Admin.', loadedPublication ? '' : '');
@@ -1867,7 +1907,7 @@
           if (m.schema !== 3 || typeof m.publication !== 'string' || !/^[A-Za-z0-9]{20}$/.test(m.publication) || !Number.isInteger(m.chunks) || m.chunks < 1 || m.chunks > 450 || !Number.isInteger(m.count) || m.count < 1 || !m.filters) {
             message('cloudMsg', 'Publicação incompatível. Últimos dados mantidos.', 'bad'); return;
           }
-          if (m.publication === loadedPublication) { retryDelay=5000; message('cloudMsg', 'Painel sincronizado · ' + num(rows.length) + ' registros', 'ok'); return; }
+          if (m.publication === loadedPublication) { retryDelay=5000; syncAutoPeriod(); message('cloudMsg', (s.metadata?.fromCache?'Última publicação em cache · ':'Painel sincronizado · ') + num(rows.length) + ' registros', s.metadata?.fromCache?'':'ok'); return; }
           if (m.publication === loadingPublication) return;
           const generation = ++loadGeneration;
           loadingPublication = m.publication;
@@ -1880,7 +1920,7 @@
             if (rr.length !== m.count) throw Error('Contagem divergente');
             apply({rows:rr, filters:m.filters, meta:{at:m.at,source:'Última atualização',demo:false, revision:m.publication}});
             loadedPublication = m.publication; retryDelay=5000;
-            message('cloudMsg', 'Painel sincronizado · ' + num(rr.length) + ' registros', 'ok');
+            message('cloudMsg', (s.metadata?.fromCache?'Última publicação em cache · ':'Painel sincronizado · ') + num(rr.length) + ' registros', s.metadata?.fromCache?'':'ok');
           } catch(e) {
             if (generation === loadGeneration) { message('cloudMsg', 'Não foi possível atualizar. Nova tentativa automática.', 'bad'); retrySync(); }
           } finally { if(generation === loadGeneration) loadingPublication = null; }
@@ -1893,10 +1933,22 @@
       simDraft=null; $('simView').disabled=true; $('simResults').hidden=true;
       snapshot = s;
       rows = s.rows;
-      setFilters(s.filters || defaultFilters());
+      // A publicação define o recorte operacional, mas não congela a data da medição.
+      const period=followCurrentPeriod||!filters?currentPeriod():Object.fromEntries(DATE_KEYS.map(k=>[k,filters[k]]));
+      setFilters({...defaultFilters(),...s.filters,...period});
       onApplied(s);
     }
 
+    function syncAutoPeriod(){
+      if(!filters||!followCurrentPeriod)return false;
+      const p=currentPeriod();
+      if(DATE_KEYS.every(k=>filters[k]===p[k]))return false;
+      // Mudança do dia invalida o cenário local: ele usava outro saldo e horizonte.
+      scenario=null;invalidateSim();filters={...filters,...p};
+      if(!$('filterPanel').open)writeDraft(filters,true);
+      else if($('autoPeriod').checked)fillDraftPeriod(p);
+      updateFilterBadge(filters);render();return true;
+    }
     function initPublic() {
       $('identity').textContent = 'PAINEL TV';
       apply({rows:[],filters:defaultFilters(),meta:{source:'Aguardando publicação'}});
@@ -1924,10 +1976,10 @@
     $('mgrDetailToggle').onclick=()=>{mgrExpanded=!mgrExpanded;if(filters)render();};
     function managerStats(cr,br,t,f){
       const c=cr.filter(r=>r.type===t), b=br.filter(r=>r.type===t);
-      const mf={...f,start:f.month+'-01'}, m=realMetrics(c,mf);
+      const mf={...f}, m=realMetrics(c,mf);
       const real=m.e, extra=scenario?c.reduce((a,r)=>a+(scenario.monthMap.get(r)||0),0):0;
       const executed=Math.min(m.p,real+extra);
-      const elapsed=nDays(mf.start,f.end), closed=f.end>=endMonth(f.month);
+      const elapsed=nDays(mf.start,f.end), closed=f.start===f.month+'-01'&&f.end>=endMonth(f.month);
       const projected=closed||scenario?executed:Math.max(executed,real*30/elapsed);
       const percent=m.p?Math.min(100,projected/m.p*100):null;
       const backlogReal=b.filter(r=>done(r,f)&&r.executed>=mf.start).reduce((a,r)=>a+r.qty,0);
@@ -1946,7 +1998,7 @@
       const hasUnits=ts.some(t=>t!==TYPES[2]),hasArea=ts.includes(TYPES[2]);
       const amounts=x=>(hasUnits?'<span>'+num(x.units)+' <small>un.</small></span>':'')+(hasArea?'<span>'+num(x.area)+' <small>m²</small></span>':'');
       const stat=(label,x,cls='')=>'<div class="mgr-sum-stat '+cls+'"><small>'+label+'</small><b>'+amounts(x)+'</b></div>';
-      return '<section class="mgr-sum-plan '+section.cls+'"><div class="mgr-sum-title"><h4>'+esc(section.label)+'</h4><span class="mgr-sum-real" title="Média do percentual realizado dos tipos com meta">Real: '+perc(v.actualPercent)+'</span></div><div class="mgr-sum-proj '+risk+'" title="Média simples das projeções dos tipos com meta; '+v.active+' categoria(s)"><span>'+ (scenario?'Fechamento simulado':'Projeção 30d')+'</span><strong>'+perc(v.percent)+'</strong><div class="mgr-pctbar"><span style="width:'+Math.max(0,Math.min(100,v.percent||0))+'%"></span></div></div><div class="mgr-sum-stats">'+stat('Carteirado',v.planned)+stat(scenario?'Exec. proj.':'Exec. mês',v.executed,'mgr-sum-done')+stat(scenario?'Backlog proj.':'Backlog exec.',v.backlog,'mgr-sum-back')+'</div></section>';
+      return '<section class="mgr-sum-plan '+section.cls+'"><div class="mgr-sum-title"><h4>'+esc(section.label)+'</h4><span class="mgr-sum-real" title="Média do percentual realizado dos tipos com meta">Real: '+perc(v.actualPercent)+'</span></div><div class="mgr-sum-proj '+risk+'" title="Média simples das projeções dos tipos com meta; '+v.active+' categoria(s)"><span>'+ (scenario?'Fechamento simulado':'Projeção 30d')+'</span><strong>'+perc(v.percent)+'</strong><div class="mgr-pctbar"><span style="width:'+Math.max(0,Math.min(100,v.percent||0))+'%"></span></div></div><div class="mgr-sum-stats">'+stat('Carteirado',v.planned)+stat(scenario?'Exec. proj.':'Exec. período',v.executed,'mgr-sum-done')+stat(scenario?'Backlog proj.':'Backlog exec.',v.backlog,'mgr-sum-back')+'</div></section>';
     }
     function renderManager(f){
       // Origem é intencionalmente separada: a gestão compara carteira e backlog lado a lado.
@@ -1959,9 +2011,9 @@
       const groups=UTDS.filter(u=>matches(u,f.utd)).map(u=>({label:mgrLabels[u]||u,test:r=>r.utd===u,total:false}));
       groups.push({label:'Total setor',test:()=>true,total:true});
       const noScope=cr.length===0&&br.length===0;
-      $('mgrEmpty').hidden=!noScope;
-      $('mgrEmpty').textContent='Sem registros no recorte atual. Aguarde uma publicação ou ajuste os filtros.';
-      $('mgrDate').textContent=(scenario?'Fechamento projetado: ':'Posição: ')+fmt(scenario?scenario.monthEnd:f.end);
+      $('mgrEmpty').hidden=!noScope&&cr.length>0;
+      $('mgrEmpty').textContent=noScope?'Sem registros no recorte atual. Aguarde uma publicação ou ajuste os filtros.':'Sem carteira publicada para esta competência no recorte. O backlog é exibido separadamente.';
+      $('mgrDate').textContent=scenario?'Fechamento projetado: '+fmt(scenario.monthEnd):'Medição: '+nDays(f.start,f.end)+' dia(s) · '+(followCurrentPeriod?'Auto':'Manual');
       $('mgrGrid').style.setProperty('--mgr-cols',groups.length);
       $('mgrGrid').innerHTML=groups.map(g=>{
         const gc=cr.filter(g.test),gb=br.filter(g.test);
@@ -1970,11 +2022,11 @@
           return '<article class="card mgr-card'+(g.total?' mgr-total':'')+'"><div class="mgr-cardhead"><span class="mgr-symbol">'+mgrIcon+'</span><div><small>'+(g.total?'Consolidado do recorte':'Unidade territorial')+'</small><h3>'+esc(g.label)+'</h3></div></div><div class="mgr-sum-body">'+sections.map(section=>managerSummaryCard(gc.filter(section.test),gb.filter(section.test),section,ts,f)).join('')+'</div></article>';
         }
         const cell=(n,cl='',tip='')=>'<td class="'+cl+(n===0?' mgr-zero':'')+'"'+(tip?' title="'+esc(tip)+'"':'')+'>'+num(n)+'</td>';
-        return '<article class="card mgr-card'+(g.total?' mgr-total':'')+'"><div class="mgr-cardhead"><span class="mgr-symbol">'+mgrIcon+'</span><div><small>'+(g.total?'Consolidado do recorte':'Unidade territorial')+'</small><h3>'+esc(g.label)+'</h3></div></div><table class="mgr-table" aria-label="'+esc(g.label)+' · execução por plano"><colgroup><col/><col/><col/><col/><col/></colgroup><thead><tr><th scope="col">Serviço</th><th scope="col">Carteirado</th><th scope="col">'+(scenario?'Exec. proj.':'Exec. mês')+'</th><th scope="col">'+(scenario?'% cenário':'Projeção 30d')+'</th><th scope="col">'+(scenario?'Backlog proj.':'Backlog exec.')+'</th></tr></thead>'+sections.map(section=>{
+        return '<article class="card mgr-card'+(g.total?' mgr-total':'')+'"><div class="mgr-cardhead"><span class="mgr-symbol">'+mgrIcon+'</span><div><small>'+(g.total?'Consolidado do recorte':'Unidade territorial')+'</small><h3>'+esc(g.label)+'</h3></div></div><table class="mgr-table" aria-label="'+esc(g.label)+' · execução por plano"><colgroup><col/><col/><col/><col/><col/></colgroup><thead><tr><th scope="col">Serviço</th><th scope="col">Carteirado</th><th scope="col">'+(scenario?'Exec. proj.':'Exec. período')+'</th><th scope="col">'+(scenario?'% cenário':'Projeção 30d')+'</th><th scope="col">'+(scenario?'Backlog proj.':'Backlog exec.')+'</th></tr></thead>'+sections.map(section=>{
           const c=gc.filter(section.test),b=gb.filter(section.test);
           return '<tbody class="'+(section.cls==='mgr-all'?'mgr-all-body':'')+'"><tr class="mgr-group '+section.cls+'"><th colspan="5" scope="rowgroup">'+esc(section.label)+'</th></tr>'+ts.map(t=>{
-            const v=managerStats(c,b,t,f), bar=Math.min(100,Math.max(0,v.percent||0)), title=scenario?'Real: '+qty(v.real,t)+' · adicional simulado: '+qty(v.extra,t):'Executado na carteira no mês até '+fmt(f.end), bt=scenario?'Real na competência: '+qty(v.backlogReal,t)+' · adicional simulado: '+qty(v.backlogExtra,t):'Executado fora da carteira na competência até '+fmt(f.end);
-            return '<tr><td class="mgr-service" title="'+esc(t)+'">'+esc(mgrTypeLabels[t]||t)+'<small>'+unit(t)+'</small></td>'+cell(v.planned)+cell(v.executed,'mgr-done',title)+'<td class="mgr-percent '+(v.percent==null?'none':v.percent>=99.999999?'green':v.percent>=80?'yellow':'red')+'" title="'+esc('Real no mês: '+perc(v.actualPercent)+' · '+(scenario?'Cenário de fechamento':v.closed?'Mês encerrado':'Projeção pelo ritmo de '+v.elapsed+' dias corridos'))+'">'+perc(v.percent)+'<div class="mgr-pctbar"><span style="width:'+bar+'%"></span></div></td>'+cell(v.backlog,'mgr-back',bt)+'</tr>';
+            const v=managerStats(c,b,t,f), bar=Math.min(100,Math.max(0,v.percent||0)), title=scenario?'Real: '+qty(v.real,t)+' · adicional simulado: '+qty(v.extra,t):'Executado na carteira no período até '+fmt(f.end), bt=scenario?'Real no período: '+qty(v.backlogReal,t)+' · adicional simulado: '+qty(v.backlogExtra,t):'Executado fora da carteira no período até '+fmt(f.end);
+            return '<tr><td class="mgr-service" title="'+esc(t)+'">'+esc(mgrTypeLabels[t]||t)+'<small>'+unit(t)+'</small></td>'+cell(v.planned)+cell(v.executed,'mgr-done',title)+'<td class="mgr-percent '+(v.percent==null?'none':v.percent>=99.999999?'green':v.percent>=80?'yellow':'red')+'" title="'+esc('Real no período: '+perc(v.actualPercent)+' · '+(scenario?'Cenário de fechamento':v.closed?'Mês encerrado':'Projeção pelo ritmo de '+v.elapsed+' dias corridos'))+'">'+perc(v.percent)+'<div class="mgr-pctbar"><span style="width:'+bar+'%"></span></div></td>'+cell(v.backlog,'mgr-back',bt)+'</tr>';
           }).join('')+'</tbody>';
         }).join('')+'</table></article>';
       }).join('');
@@ -2007,7 +2059,10 @@
       let br = selectRows(rows, f, 'Backlog');
       let cr = selectRows(rows, f, 'Carteira');
 
-      $('period').textContent = fmt(viewMode==='manager'?f.month+'-01':f.start) + ' a ' + fmt(scenario?scenario.monthEnd:f.end) ;
+      $('periodLabel').textContent=fmt(f.start)+' a '+fmt(scenario?scenario.monthEnd:f.end);
+      $('periodMode').textContent=scenario?'CENÁRIO':followCurrentPeriod?'AUTO':'MANUAL';
+      $('period').dataset.mode=scenario?'scenario':followCurrentPeriod?'auto':'manual';
+      $('period').disabled=!!scenario;
       if(viewMode==='detail'){
       $('kpis').innerHTML = defectSummary(rs, f);
 
@@ -2031,7 +2086,7 @@
       }else{$('otherNotice').hidden=true;}
 
       let m = snapshot?.meta || {};
-      $('source').textContent = (m.demo ? 'DEMONSTRAÇÃO · ' : '') + (m.source || 'Publicação pública') + ' · ' + (m.at ? new Date(m.at).toLocaleString('pt-BR') : 'Ainda não disponível');
+      $('source').textContent=(m.demo?'DEMONSTRAÇÃO · ':'')+(m.at?'Última publicação: '+new Date(m.at).toLocaleString('pt-BR',{timeZone:operationalZone}):'Aguardando publicação')+(m.at&&iso(new Date(m.at))<f.end?' · Dados ainda não republicados até a posição':'');
       $('methodNote').textContent=scenario?'Cenário local · realizado até a posição da base + capacidade simulada · sem publicação.':'% período = executado no intervalo / escopo · projeção linear em dias corridos.';
       $('scenarioBanner').hidden=!scenario; document.body.classList.toggle('scenario-mode',!!scenario);
       $('scenarioDescription').textContent=scenario?'Base real em '+fmt(f.end)+' · fechamento '+fmt(scenario.monthEnd)+' · pontos de intervenção reais; zonas por projeção +30d.':'';
@@ -2380,7 +2435,7 @@
         note.textContent = cell.dataset.tip;
         cell.closest('.matrix').appendChild(note);
         requestFit();
-      } else if (!e.target.closest('#filterPanel')) {
+      } else if (!e.target.closest('#filterPanel') && !e.target.closest('#period')) {
         $('filterPanel').open = false;
       }
     });
@@ -2395,10 +2450,14 @@
     initPublic();
 
     function updateClock() {
-      $('clock').textContent = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+      $('clock').textContent = new Date().toLocaleTimeString('pt-BR', { timeZone:operationalZone, hour: '2-digit', minute: '2-digit' });
+      syncAutoPeriod();
     }
     updateClock();
     setInterval(updateClock, 1000);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateClock();});
+    window.addEventListener('pageshow',updateClock);
+    window.addEventListener('focus',updateClock);
 
     if (new URLSearchParams(location.search).get('tv') === '1') $('tv').click();
   </script>
